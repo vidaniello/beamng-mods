@@ -1,0 +1,22 @@
+# Dipendenze
+/node_modules/
+
+# Mappe e veicoli generati: zip fino a 460 MB, alcuni con geometria ricavata dal gioco (solo uso personale)
+/dist/
+/versioni/
+
+# File di BeamNG.drive copiati dal PC di gioco: non vanno distribuiti
+/gioco/
+
+# Dati scaricati o generati, e token Mapillary (data/mapillary_token.txt).
+# Restano solo le misure dell'Espace, che il codice non sa ricreare senza i render di partenza.
+/data/*
+!/data/espace/
+/data/espace/*
+!/data/espace/*.json
+
+# Sicurezza
+*token*.txt
+.env
+.env.*
+*.log

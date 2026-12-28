@@ -1,0 +1,11 @@
+{
+// Segnaposto usato SOLO da carica.mjs: nel gioco queste parti stanno in vehicles/common. Non finisce nel mod.
+"soundscape_horn_109": {
+    "information":{"authors":"prova", "name":"Clacson"},
+    "slotType":"soundscape_horn",
+    "soundscape": [
+        ["name", "src"],
+        ["horn", "event:>prova"],
+    ],
+},
+}

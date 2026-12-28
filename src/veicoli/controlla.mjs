@@ -1,0 +1,20 @@
+// Controllo dei veicoli nella cartella pronta per lo zip: ogni configurazione letta dal codice del gioco, maglie, materiali e texture tutti presenti.
+//   node src/veicoli/controlla.mjs portici_viva
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { carica, jbeam } from './carica_gioco.mjs';
+import { elenco, riassunto } from './leggi.mjs';
+
+const L = process.argv[2] ?? 'portici_viva', V = `dist/${L}/vehicles`, T = 'data/veicoli/prova/tutto', S = 'data/auto/gioco/vehicles/simple_traffic'; let guai = 0; const male = (...a) => { guai++; console.log('ERRORE', ...a); };
+const nomiDae = (f, m = {}) => { const s = fs.readFileSync(f, 'utf8'); m.mesh = new Set([...(m.mesh ?? []), ...[...s.matchAll(/<node id="[^"]+" name="([^"]+)"/g)].map(x => x[1])]); m.mat = new Set([...(m.mat ?? []), ...[...s.matchAll(/<material id="[^"]+" name="([^"]+)"/g)].map(x => x[1])]); return m; };
+// nomi delle maglie del gioco: dai file estratti e, per gli altri, dallo zip
+const G = new Set(), z = 'gioco/simple_traffic.zip'; for (const d of ['traffic_common', 'traffic_van', 'traffic_pickup', 'traffic_character']) { const f = `${S}/${d}.dae`, s = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : spawnSync('unzip', ['-p', z, `vehicles/simple_traffic/${d}.dae`], { encoding: 'utf8', maxBuffer: 1 << 28 }).stdout; for (const x of s.matchAll(/<node [^>]*name="([^"]+)"/g)) G.add(x[1]); }
+for (const mod of fs.readdirSync(V)) {
+  const D = path.join(V, mod), files = fs.readdirSync(D, { recursive: true }).map(String), dae = {}, mats = {}; for (const f of files) { if (f.endsWith('.dae')) nomiDae(path.join(D, f), dae); if (f.endsWith('.materials.json')) Object.assign(mats, JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'))); if (/^info/.test(path.basename(f))) JSON.parse(fs.readFileSync(path.join(D, f), 'utf8')); }
+  for (const m of dae.mat) if (!mats[m]) male(mod, 'materiale senza definizione', m); for (const [k, m] of Object.entries(mats)) { if (m.name !== k || m.mapTo !== k) male(mod, 'nome del materiale', k); for (const s of m.Stages) for (const [q, u] of Object.entries(s)) if (/Map$/.test(q) && typeof u === 'string') { if (u.startsWith('/vehicles/' + mod + '/') && fs.existsSync(`dist/${L}${u}`)) continue; if (!u.startsWith('/vehicles/simple_traffic/')) male(mod, k, 'texture assente', u); } }
+  let dir = D; if (mod === 'simple_traffic') { fs.rmSync(T, { recursive: true, force: true }); fs.mkdirSync(T, { recursive: true }); for (const f of ['common', 'van', 'pickup']) fs.cpSync(`${S}/${f}`, `${T}/${f}`, { recursive: true, filter: x => !/\.(dae|png|dds)$/.test(x) }); fs.copyFileSync(`${S}/simple_traffic.jbeam`, `${T}/simple_traffic.jbeam`); fs.cpSync(D, T, { recursive: true, filter: x => !/\.(dae|png|dds)$/.test(x) }); dir = T; }
+  const conf = files.filter(f => f.endsWith('.pc')); const pesi = []; for (const c of conf) { if (!files.includes(`info_${path.basename(c, '.pc')}.json`)) male(mod, 'manca info di', c); const { vdata: v, avvisi } = carica(jbeam(fs.readFileSync(path.join(D, c), 'utf8'), c), { dir, modello: mod }), av = [...new Set(avvisi)].filter(x => !/soundscape_horn|headlightBulb|incandescent|anm_bus_faro|taillight/.test(x)); if (!v) { male(mod, c, 'non caricato', avvisi.slice(0, 3)); continue; } if (av.length) male(mod, c, av.slice(0, 4).join(' | ')); for (const t of ['flexbodies', 'props']) for (const q of elenco(v, t)) { const n = q.g('mesh'); if (!dae.mesh.has(n) && !G.has(n) && !/SPOTLIGHT|POINTLIGHT/.test(n)) male(mod, c, 'maglia assente', n); } if (!v.g('refNodes')) male(mod, c, 'senza nodi di riferimento'); pesi.push(riassunto(v)); }
+  const r = k => { const a = pesi.map(p => p[k]); return `${Math.min(...a)}-${Math.max(...a)}`; }; console.log(`${mod}: ${conf.length} configurazioni, ${dae.mesh.size} maglie, ${Object.keys(mats).length} materiali; nodi ${r('nodi')}, travi ${r('travi')}, peso ${r('peso')} kg`);
+}
+console.log(guai ? `PROBLEMI: ${guai}` : 'veicoli: nessun errore'); process.exitCode = guai ? 1 : 0;

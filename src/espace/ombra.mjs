@@ -1,0 +1,23 @@
+// Occlusione ambientale per vertice: da molte direzioni si disegna una mappa di profondita' e si conta quante volte il vertice resta scoperto.
+// Il valore finisce nel secondo canale UV (u = luce, v = mezzo) e legge una sfumatura: cosi' il gioco lo applica come una normale mappa di occlusione.
+import { add, norm } from './costruttore.mjs';
+
+const direzioni = n => Array.from({ length: n }, (_, i) => { const z = 1 - (2 * i + 1) / n, r = Math.sqrt(1 - z * z), a = i * 2.399963; return [r * Math.cos(a), r * Math.sin(a), z]; });
+// gruppi: maglie da ombreggiare; ostacoli: maglie che fanno ombra. raggio = distanza oltre la quale un ostacolo conta meno
+export function ombreggia(gruppi, ostacoli = gruppi, { n = 64, cella = .011, raggio = .55, lontano = .55, minimo = .16, forza = 1.25, solo = () => true } = {}) {
+  const punti = gruppi.map(g => { const m = g.v.length / 3, P = new Float32Array(m * 3); for (let i = 0; i < m * 3; i++) P[i] = g.v[i] + g.n[i] * .007; return { g, m, P, s: new Float32Array(m), w: new Float32Array(m) }; }), D = direzioni(n).filter(solo);
+  let lo = [9, 9, 9], hi = [-9, -9, -9]; for (const q of punti) for (let i = 0; i < q.P.length; i += 3) for (let e = 0; e < 3; e++) { lo[e] = Math.min(lo[e], q.P[i + e]); hi[e] = Math.max(hi[e], q.P[i + e]); }
+  for (const d of D) {
+    const a = norm(Math.abs(d[2]) > .9 ? [1, 0, 0] : [-d[1], d[0], 0]), t = add(a, d, -(a[0] * d[0] + a[1] * d[1] + a[2] * d[2])), A = norm(t), B = [d[1] * A[2] - d[2] * A[1], d[2] * A[0] - d[0] * A[2], d[0] * A[1] - d[1] * A[0]];
+    let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (let k = 0; k < 8; k++) { const p = [k & 1 ? hi[0] : lo[0], k & 2 ? hi[1] : lo[1], k & 4 ? hi[2] : lo[2]], u = p[0] * A[0] + p[1] * A[1] + p[2] * A[2], v = p[0] * B[0] + p[1] * B[1] + p[2] * B[2]; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+    const W = Math.ceil((u1 - u0) / cella) + 3, H = Math.ceil((v1 - v0) / cella) + 3, Z = new Float32Array(W * H).fill(-1e9);
+    for (const g of ostacoli) { const V = g.v, m = V.length / 3, U = new Float32Array(m), Q = new Float32Array(m), K = new Float32Array(m); for (let i = 0; i < m; i++) { const x = V[i * 3], y = V[i * 3 + 1], z = V[i * 3 + 2]; U[i] = (x * A[0] + y * A[1] + z * A[2] - u0) / cella + 1; Q[i] = (x * B[0] + y * B[1] + z * B[2] - v0) / cella + 1; K[i] = x * d[0] + y * d[1] + z * d[2]; }
+      const I = g.i; for (let t = 0; t < I.length; t += 3) { const i = I[t], j = I[t + 1], k = I[t + 2], ax = U[i], ay = Q[i], bx = U[j], by = Q[j], cx = U[k], cy = Q[k], S = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (Math.abs(S) < 1e-7) continue; const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - .5)), x1 = Math.min(W - 1, Math.floor(Math.max(ax, bx, cx) - .5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, cy) - .5)), y1 = Math.min(H - 1, Math.floor(Math.max(ay, by, cy) - .5));
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const px = x + .5, py = y + .5, q = ((px - ax) * (cy - ay) - (py - ay) * (cx - ax)) / S, r = ((bx - ax) * (py - ay) - (by - ay) * (px - ax)) / S; if (q < 0 || r < 0 || q + r > 1) continue; const h = K[i] + (K[j] - K[i]) * q + (K[k] - K[i]) * r, o = y * W + x; if (h > Z[o]) Z[o] = h; } } }
+    for (const q of punti) { const { P, m, s, w } = q, N = q.g.n; for (let i = 0; i < m; i++) { const c = N[i * 3] * d[0] + N[i * 3 + 1] * d[1] + N[i * 3 + 2] * d[2]; if (c < .04) continue; const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], u = Math.min(W - 1, Math.max(0, ((x * A[0] + y * A[1] + z * A[2] - u0) / cella + 1) | 0)), v = Math.min(H - 1, Math.max(0, ((x * B[0] + y * B[1] + z * B[2] - v0) / cella + 1) | 0)), h = Z[v * W + u] - (x * d[0] + y * d[1] + z * d[2]); w[i] += c; s[i] += c * (h < .012 ? 1 : h > raggio ? lontano : lontano * h / raggio * .6); } }
+  }
+  for (const q of punti) { const o = new Float32Array(q.m); for (let i = 0; i < q.m; i++) { const l = q.w[i] ? q.s[i] / q.w[i] : 1; o[i] = minimo + (1 - minimo) * Math.min(1, l * forza) ** 1.15; } q.g.ao = o; }
+  return gruppi;
+}
+// media fra vertici coincidenti con normale simile: toglie i salti fra maglie affiancate
+export function ammorbidisci(gruppi) { const M = new Map(), k = (g, i) => [0, 1, 2].map(e => Math.round(g.v[i * 3 + e] * 500)).join() + '|' + [0, 1, 2].map(e => Math.round(g.n[i * 3 + e] * 2)).join(); for (const g of gruppi) for (let i = 0; i < g.ao.length; i++) { const c = k(g, i), q = M.get(c); if (q) { q[0] += g.ao[i]; q[1]++; } else M.set(c, [g.ao[i], 1]); } for (const g of gruppi) for (let i = 0; i < g.ao.length; i++) { const q = M.get(k(g, i)); g.ao[i] = q[0] / q[1]; } return gruppi; }

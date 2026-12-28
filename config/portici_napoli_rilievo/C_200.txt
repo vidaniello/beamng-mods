@@ -1,0 +1,36 @@
+# tavole 200-279 e quelle in ritardo (ordine_C): foto con sola posa grezza
+18 Mm 5.5,9,12.3,15.7,19.3 | 2,7 | fL | N2 N7 | marc,xb0a8a4
+14 Mm 5.5,9,12.5,16,19.2 | 3,8,14.5 | fLf | F3 F14 | xc8a45c
+58 Ac 6.5,11.5,17 | 3.5,9,13 | fff bbf bbf | N4 N9 | c,marc,xb8b09c
+57 Ac 5.5,9.5,15 | 3,7,12 | fbf | N5 N8 F12 | c,marc,corn,xd8c488
+64 Av 6.5,12.3 | 3,10,17.5,25,31,38,45 | ttttttt bbbbbbb | F7.5 N12.5 D18 N25 P31.5:2.6 N38 N45 | c,corn,marc,base,xc07a84,yd8cca0
+33 Mb 3.8,7,10.5,13.8 | 3,8,13,17 | fLLL | N3 N9 N14 | xd8d0b0
+12 Mc 5.7,9.2,12.5 | 1.5 | f | N2 N7 | marc,xb87858
+59 Ac 5.5 | 2.5,6 | bb | P4.5:2.2 | c,corn,xb0a890
+231 Mg 6.5,10,13.2,16.6,20 | 3.5,7,10,13,16.3,19.5,22.5,26,29.5 | wwwwwwwww | W5:4 N10 N15 N20 N25 N30 | marc,xd8d0b4
+228 Mg 7,10.3,13.6,17 | 5,8.5,12,15.7,19.7,23.5,28.5,32,35.7,39.5,42.5 | wwwwwwwwwww | N5 N10 N15 N20 N25 N30 N35 N40 | les,marc,xc8b0a0
+200 Ag 6.5,11.5,16 | 3.5 | b | A3:2.4 | corn,xc89c80
+201 Ag 7,12 | 2.5 | b | P2.5:2.4 | c,corn,xc8a080
+234 Ac 6,11,15 | 3,8,13,17.5 | bbbb | N3 N8 N13 N17.5 | marc,x8a7c70
+210 Mg 5.5,9.5,13.5 | 2,5,8,11,14,17,20,23,26 | wwwwwwwww | N3 N8 N13 N18 N23 | marc,xd0d4d8
+218 Ac 5.7 | 4,9,14.5,18.5,23.5,27 | fbfbbf | N4 N9 N14 N19 N24 | corn,marc,xb0aca0
+225 Av 5.2 | 3,7.5,12.5,18.5,23 | bbfbb | D3 F7.5 F10 N15 D22.5 | marc,xa04a3e
+220 Av 4.7,7.7 | 2,5,8.5 | fff | N2 N6 N9 | xc8ccd0
+213@0-9 Ac | | | D2 F7 | xd8d0c8
+213@9-45 Ac 4.4 | 11,15.5,20,23,28.5,33,38,43 | bbbbbbbb | N11 N16=bar P21:3 N25 N29 N33 N38 N43 | c,marc,corn,xd0d4d6
+213@45-72 Mg 4.4 | 49,55,61,67 | wwww | W49:4 W55:4 W61:4 W68:4 | marc,x9aa0a0
+213@72- Mg 4.4 | 77,83,89,95,101,106 | wwwwww | G79 G85 N89 N95 | xa8a49c
+227 Mg 3,5.8 | 9,16,23,31 | wwww | | marc,xb8b8b0
+230 Ac | | | N3 F9 D15 | corn,marc,xd8d0b8
+257 Ac 5,8.4,11.8,15.2 | 3,7 | fb | N3 N7 | c,corn,marc,xcf9a48
+256 Am 5,9.5,13.5,18 | 2.5,7,12,17,20 | bbbbb | N7 N12 N17 | c,corn,marc,xc8bca8
+273 Mg 5,8.2,11.4,14.6,17.8,21 | 3.5 | L | N3 | xa89a80
+277 Av 6.2,10.5,15,19.5 | 2.5,7,11.5,16,20.5,25,30,35,40,45 | bfbbfbbfbb | N3 N8 N13 N18 N23 N28 N33 N38 N43 | c,corn,marc,xdcdad2
+266 Ac 4.2,9,13.5,18 | 4.5,9.5,14,20,26,30 | ffffff | D10 D15 N20 | marc,xb8785a
+248 Mc 3.5,6.7,10 | 5 | L | | xd8cc90
+275@0-11 Ac 7 | 4,8 | bb | D3 N8 | c,xb8a888
+275@11-29 Ac 8 | 12,15.5,20,26 | bbbn | D12 F16 F20.5 F25.5 | c,corn,marc,xb0a080
+275@29-42 Ac 5.5 | 33,37 | ff | D31 F36 D41 | h9.5,xb8b09c
+275@42- Ac | | | D44.5 F51.5 F55.5 F61 F65.5 F70 | h10.5,xd0ccb8
+260 Ac | | | F14 F16.5 F21 F24 F28 D33 F36 F39.5 | corn,marc,xc8c8cc
+271 Ac | | | R6:2.6 | marc

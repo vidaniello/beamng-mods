@@ -1,0 +1,33 @@
+# tavole 280-377 (ordine_C): foto con sola posa grezza
+286 Mb 4.7,8.6,12.2,15.7,19.2,22.7,26 | 3,8,12.5,17,22,28,34,39,45 | GGGGGGGGG LLLwLLLLL | N3 N8 N13 N18 N23 N28 N33 N38 N43 | marc,xd0c4c0
+294 Mm 4.5,8,11.3,14.7,18,21 | 2.5,6.5,11.5,17 | L.LL | | xdcd4a8
+290 Mc 2.7,6,9.3,12.5,15.7 | 2.5,4.7,11,16,20,23,30.5,35,38.5,42.5,51,53.5,58 | fffffffffffff bfLLffffbbffb bffffbffLLffb | | xd0ccc0
+287 Mc 2.5,5.5,9,12.5,15.5 | 1.5,5,12.5,16.5,20,23.5,32,36.3 | ffwwffff Lfwwffff LffLffbb LfLLffbb LffLffff | | xd0c8a8
+288 Mc 2.5,5.5,9,12.5,15.7 | 2,8.5,10.5,14.5,18.5,21.5,29.5,34.5 | fffffLff wffbLLff bffbLLff bffbLLff fffbLLff | | xc08a68
+289 Mc 4,7,10.5,14,17 | 7 | w | | xc8b8a0
+292 Mc 2.5,5.7,9,12.3,15.7 | 2,6.5,14,17.5,22.5,26,34,38 | ffffffff ffffffff fffLffbf fffLffff | | xc8b898
+316 Mc 4.7,8.2 | 3,8,13.5,15,17.5,20 | fLffff | N3 S8 G16 | marc,xccc8cc
+318 Ac 5.5 | 4 | L | | xc88050
+302 Ac 3,6.2 | 2,7,12,17,22 | ffbff | | xa87868
+317 Mg 5.7 | 4,10,16,22,26.5,32.5,41,46,50 | wwwwwwwww | G5 G12 N20 N26 N33 N45 N50 | marc,xd8d8d8
+313 Ac | | | F4 F8 F11.5 | tufo
+285 Ac | | | D8 D14 D22 | marc,xd0b070
+348 Mb 5,8.2,11.4,14.6,17.8,21,24.2,27.4 | 2,6.5,11,14.5,20,23,26.5 | LLfLffL | N3 N8 N13 N18 N23 N27 | marc,x6a7488
+350 Mb 5,8.2,11.4,14.6,17.8,21,24.2,27.4 | 4,9,14,19,24,29,33 | LfLfLfL | N4 N9 N14 N19 N24 N29 | marc,x6a7488
+339 Mm 4.5,7.7,11,14.2,17.5,20.7,24 | 3,8.5,13,19,25,31 | LLfLfL | N4 N9 N14 N20 N26 | xb88064
+334 Ac 6.3,9.8,13.8,17.8,21.5 | 3,7.3,11,14,17.2,20.7,24,28.5,32 | fffffffff LLLLLLLLL bfbbbbbfb | N2.5 F7 F11 F14 F17.3 F20.3 F23.5 N31.5 | c,corn,marc,canto,xcc8860
+333 Ac 6.5,9.8,13.8,17.8,21.5 | 4.5,9.5,12.7,15.8,19.3,23,26.3,30,34 | nnnnnnnnn bfbffbfbf | N5 F8.7 F11.5 F15 F17.5 F24 N30 N34 | c,corn,marc,xcc8860
+335 Mc 5.5,10,13.5,17 | 3,7.5,10.5 | fLf | N4 | marc,xd0ccc0
+327 Ac 6.8,11,14.7 | 3.5,8.5,12.5 | fff | F3.5 F8.5 | corn,marc,xd8d0b0
+323 Mg 4,7.7,11.7,15.8,19.7 | 3,7,13.5,19,25,29,35 | fffffff LLfffLL | | xa89c94
+324 Mg 3.2,6.3,10.3,14.2,18 | 4,9,12.5,17,22,28,33,39 | ffffffff LLLffLLf | | xa08c88
+331 Mc 5,8.5,12.7,16 | 4,9 | LL | N3 N8 | xc8c4bc
+320 Mc 3.5,7,10.5,13.8 | 3,8 | ff | F3 F8 | kl,xa8583c
+321 Mc 3.5,7,10.5,13.8 | 5.5,8.5 | ff | F5.5 | kl,xa8583c
+351 Mg 5.2,9.7,13.5 | 3,6.5,10 | www | N5 N10 | marc,xc8b8a0
+349@0-14 Ac 4 | 3,7,11.5 | bbb | N3 N8 N13 | c,xc8a880
+349@14- Ac 4.5 | 17,22,28,33,38 | nnnnn | F17 P19.3:3 F22.7 P27:3 F33 F38 | marc,xc07868
+322 Mg 5 | 3,8,13,18,22 | wwwww | | marc,x9a9860
+325 Ac | | | S2.5 S8 S14 S20 N26 N31 S41 N47 |
+375 Ac 5.8,10.7,15.3,19.7,23.8 | 1.5,9.7,16 | fbf | N2=bar N9.7=tabacchi N16 | c,corn,marc,bug,xe0e0dc
+377 Av 5.8,10.3,14.8,19,23 | 2.5,6.3,10.5,14.2,18 | fbbbb bbfbf fbfbb | N3 A8.5:2.6 N14 N18 | c,corn,marc,xd8d8d0

@@ -1,0 +1,104 @@
+{
+  "vieEscluse": [1327474343],
+  "level": "portici_napoli",
+  "title": "Portici - Napoli Est",
+  "description": "Da Portici a Piazza Garibaldi in scala reale: strade ed edifici da OpenStreetMap, terreno e altezze dal LiDAR della Città Metropolitana di Napoli.",
+  "center": {
+    "lat": 40.81735,
+    "lon": 14.34026,
+    "shift": [
+      2048,
+      -2048
+    ]
+  },
+  "size": 8192,
+  "squareSize": 1,
+  "eredita": "config/portici.json",
+  "maxHeight": 512,
+  "seaFloor": -12,
+  "chunk": 256,
+  "leggera": false,
+  "visibile": 15000,
+  "nebbia": 0.00006,
+  "sfondo": true,
+  "porti": [
+    {
+      "nome": "Granatello",
+      "x": 1800,
+      "y": -3090,
+      "r": 130,
+      "n": 46,
+      "dir": 0.6
+    },
+    {
+      "nome": "Vigliena",
+      "x": -1500,
+      "y": -420,
+      "r": 260,
+      "n": 40,
+      "dir": 0.9
+    }
+  ],
+  "scavi": [
+    {
+      "id": 908108026,
+      "nome": "Piazza Garibaldi, livello ipogeo",
+      "profondita": 7,
+      "scala": [
+        -3983.3,
+        1774.2
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "key": "garibaldi",
+      "name": "Napoli, Piazza Garibaldi",
+      "street": "piazza (giuseppe )?garibaldi|corso novara|corso arnaldo lucci",
+      "lat": 40.8528,
+      "lon": 14.2715
+    },
+    {
+      "key": "direzionale",
+      "name": "Napoli, Centro Direzionale",
+      "street": "taddeo da sessa|corso meridionale|via nuova poggioreale",
+      "lat": 40.8585,
+      "lon": 14.283
+    },
+    {
+      "key": "marina",
+      "name": "Napoli, zona portuale",
+      "street": "via marina|amerigo vespucci|alessandro volta|ponte dei granili|ponte della maddalena",
+      "lat": 40.8475,
+      "lon": 14.274
+    },
+    {
+      "key": "sangiovanni",
+      "name": "San Giovanni a Teduccio",
+      "street": "corso san giovanni",
+      "lat": 40.829,
+      "lon": 14.312
+    },
+    {
+      "key": "barra",
+      "name": "Barra, Corso Sirena",
+      "street": "corso sirena|corso bruno buozzi",
+      "lat": 40.84,
+      "lon": 14.317
+    },
+    {
+      "key": "sangiorgio",
+      "name": "San Giorgio a Cremano",
+      "street": "via (alessandro )?manzoni|corso umberto|cavalli di bronzo|corso roma",
+      "lat": 40.83,
+      "lon": 14.336
+    },
+    {
+      "key": "ponticelli",
+      "name": "Ponticelli",
+      "street": "via argine|viale margherita|corso ponticelli|via ottaviano",
+      "lat": 40.85,
+      "lon": 14.333
+    }
+  ]
+}

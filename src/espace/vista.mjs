@@ -1,0 +1,39 @@
+// Visualizzatore software: pezzi { v: posizioni, n: normali, uv, i: indici, m: materiale } -> immagine, con le camere dei render o una camera libera.
+import { ruota, guarda } from './camere.mjs';
+
+export const RESA = { // colore lineare, metallo, ruvidita', opacita'
+  vernice: { c: [.21, .145, .215], lucido: .55 }, vetro: { c: [.03, .035, .033], lucido: .9, a: .55 }, nero: { c: [.018, .018, .018], lucido: .12 }, plastica: { c: [.03, .03, .03], lucido: .08 }, gomma: { c: [.012, .012, .012], lucido: .04 }, cerchio: { c: [.36, .37, .38], lucido: .35 }, fanale: { c: [.35, .02, .02], lucido: .5 }, faro: { c: [.5, .52, .53], lucido: .7 }, cromo: { c: [.7, .7, .7], lucido: .9 }, interni: { c: [.1, .1, .105], lucido: .05 }, nero_lucido: { c: [.008, .008, .008], lucido: .9 }, buio: { c: [.003, .003, .003], lucido: 0 }, faro_vetro: { c: [.5, .52, .53], lucido: 1, a: .22 }, faro_int: { c: [.42, .43, .44], lucido: .3 }, anabb_S: { c: [.6, .6, .6], lucido: 1 }, stop_S: { c: [.22, .012, .012], lucido: .7 }, fanale_nero: { c: [.02, .02, .02], lucido: .7 }, freccia_PS: { c: [.12, .12, .12], lucido: .7 }, retro_S: { c: [.2, .2, .2], lucido: .7 }, freccia_AS: { c: [.42, .42, .41], lucido: .5 }, freccia_LS: { c: [.6, .2, .02], lucido: .6 }, catarifrangente: { c: [.25, .015, .015], lucido: .6 }, stop3: { c: [.25, .015, .015], lucido: .6 }, nebbia_int_S: { c: [.45, .45, .45], lucido: .5 }, luce_targa: { c: [.7, .7, .6], lucido: .2 }, specchio: { c: [.3, .32, .34], lucido: 1 }, sottoscocca: { c: [.01, .01, .01], lucido: .02 }, copriruota: { c: [.33, .34, .35], lucido: .4 }, cerchio_nero: { c: [.03, .03, .03], lucido: .2 }, lega: { c: [.45, .46, .47], lucido: .7 }, ghisa: { c: [.12, .11, .1], lucido: .2 }, plastica_int: { c: [.085, .085, .09], lucido: .06 }, plastica_scura: { c: [.03, .03, .032], lucido: .1 }, tessuto: { c: [.075, .085, .1], lucido: .02 }, tessuto_lato: { c: [.05, .052, .06], lucido: .02 }, moquette: { c: [.035, .035, .038], lucido: 0 }, cielo: { c: [.42, .41, .39], lucido: 0 }, pelle: { c: [.02, .02, .02], lucido: .15 }, metallo: { c: [.12, .12, .12], lucido: .4 }, schermo: { c: [.0, .03, .025], lucido: .6 }, schermo_radio: { c: [.0, .06, .03], lucido: .3 }, plafoniera: { c: [.7, .7, .65], lucido: .3 }, specchio_int: { c: [.3, .32, .34], lucido: 1 }, alluminio: { c: [.3, .3, .31], lucido: .4 }, ruggine: { c: [.14, .075, .045], lucido: .1 }, lamiera_int: { c: [.1, .07, .1], lucido: .3 }, batteria: { c: [.02, .02, .02], lucido: .2 }, serbatoio: { c: [.5, .5, .45], lucido: .2 }, prova: { c: [.5, .5, .5], lucido: .2 },
+};
+const cielo = d => { const t = Math.max(0, d[2]); const b = d[2] > 0 ? .55 + .55 * t : .32 * (1 + Math.max(-1, d[2])); return b + 3 * Math.max(0, d[0] * -.3 + d[1] * -.45 + d[2] * .84 - .86); }; // studio: soffitto chiaro con lampada, pavimento grigio
+
+// cam: { C, lato } dei render, oppure { E, T, f, lato }
+export function resa(pezzi, cam, { W = cam.lato[0], sfondo = [235, 237, 240], ss = 2, resa: R = RESA, taglio = null } = {}) {
+  const C = cam.C ?? guarda(cam.E, cam.T, cam.f ?? 1.2), k = W / cam.lato[0], w = Math.round(W * ss), h = Math.round(cam.lato[1] * k * ss), F = Math.exp(C[6]) * cam.lato[0] * k * ss, cx = w / 2 + (C[7] ?? 0) * k * ss, cy = h / 2 + (C[8] ?? 0) * k * ss;
+  const O = ruota([-C[0], -C[1], -C[2]], [-C[3], -C[4], -C[5]]), M = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(e => ruota(C, e)); // colonne della rotazione
+  const zb = new Float32Array(w * h), col = new Float32Array(w * h * 3).fill(-1), mat = new Int16Array(w * h).fill(-1);
+  const giri = [pezzi.filter(p => !(R[p.m]?.a < 1)), pezzi.filter(p => R[p.m]?.a < 1)];
+  giri.forEach((L, trasp) => L.forEach((p, pi) => {
+    const r = R[p.m] ?? R[p.m?.replace(/D$/, 'S')] ?? R[{ abbagl_S: 'anabb_S', abbagl_D: 'anabb_S' }[p.m]] ?? { c: p.c ?? [.4, .4, .4], lucido: .2 }, nv = p.v.length / 3, S = new Float32Array(nv * 3), c = p.c ?? r.c;
+    for (let i = 0; i < nv; i++) { const x = p.v[i * 3], y = p.v[i * 3 + 1], z = p.v[i * 3 + 2], X = M[0][0] * x + M[1][0] * y + M[2][0] * z + C[3], Y = M[0][1] * x + M[1][1] * y + M[2][1] * z + C[4], Z = M[0][2] * x + M[1][2] * y + M[2][2] * z + C[5]; S[i * 3] = cx + F * X / Z; S[i * 3 + 1] = cy + F * Y / Z; S[i * 3 + 2] = Z > .05 ? 1 / Z : -1; }
+    for (let t = 0; t < p.i.length; t += 3) {
+      const ia = p.i[t], ib = p.i[t + 1], ic = p.i[t + 2], ax = S[ia * 3], ay = S[ia * 3 + 1], az = S[ia * 3 + 2], bx = S[ib * 3], by = S[ib * 3 + 1], bz = S[ib * 3 + 2], dx = S[ic * 3], dy = S[ic * 3 + 1], dz = S[ic * 3 + 2]; if (az < 0 || bz < 0 || dz < 0) continue;
+      const A = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax); if (A === 0 || A > 0 && !p.doppio) continue; // con y verso il basso le facce viste da fuori hanno A < 0
+      const x0 = Math.max(0, Math.ceil(Math.min(ax, bx, dx) - .5)), x1 = Math.min(w - 1, Math.floor(Math.max(ax, bx, dx) - .5)), y0 = Math.max(0, Math.ceil(Math.min(ay, by, dy) - .5)), y1 = Math.min(h - 1, Math.floor(Math.max(ay, by, dy) - .5));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const px = x + .5, py = y + .5, v = ((px - ax) * (dy - ay) - (py - ay) * (dx - ax)) / A, q = ((bx - ax) * (py - ay) - (by - ay) * (px - ax)) / A, u = 1 - v - q; if (u < 0 || v < 0 || q < 0) continue;
+        const iz = u * az + v * bz + q * dz, o = y * w + x; if (iz <= zb[o]) continue;
+        const wa = u * az / iz, wb = v * bz / iz, wc = q * dz / iz, P = [0, 1, 2].map(e => wa * p.v[ia * 3 + e] + wb * p.v[ib * 3 + e] + wc * p.v[ic * 3 + e]); if (taglio && taglio(P)) continue;
+        let N = [0, 1, 2].map(e => wa * p.n[ia * 3 + e] + wb * p.n[ib * 3 + e] + wc * p.n[ic * 3 + e]); const l = Math.hypot(...N) || 1; N = N.map(e => e / l);
+        let D = P.map((e, i) => e - O[i]); const dl = Math.hypot(...D); D = D.map(e => e / dl); let nd = N[0] * D[0] + N[1] * D[1] + N[2] * D[2]; if (nd > 0) { N = N.map(e => -e); nd = -nd; }
+        const rf = D.map((e, i) => e - 2 * nd * N[i]), om = p.ao ? wa * p.ao[ia] + wb * p.ao[ib] + wc * p.ao[ic] : 1, fr = om * r.lucido * (.06 + .94 * (1 + nd) ** 5) * (r.metallo ?? 1), amb = om * (.35 + .65 * (N[2] * .5 + .5) + .5 * Math.max(0, N[0] * -.35 + N[1] * -.5 + N[2] * .8)), sp = cielo(rf); let cc = c; if (p.tex) { const U = wa * p.uv[ia * 2] + wb * p.uv[ib * 2] + wc * p.uv[ic * 2], V = wa * p.uv[ia * 2 + 1] + wb * p.uv[ib * 2 + 1] + wc * p.uv[ic * 2 + 1]; cc = p.tex(U, V) ?? c; }
+        const a = trasp ? Math.min(1, r.a + fr) : 1; for (let e = 0; e < 3; e++) { const v2 = cc[e] * amb + sp * fr * .8, old = col[o * 3 + e] < 0 ? Math.pow(sfondo[e] / 255, 2.2) : col[o * 3 + e]; col[o * 3 + e] = v2 * a + old * (1 - a); }
+        if (!trasp) { zb[o] = iz; mat[o] = pi; }
+      }
+    }
+  }));
+  const iw = w / ss | 0, ih = h / ss | 0, d = new Uint8Array(iw * ih * 3), copre = new Uint8Array(iw * ih);
+  for (let y = 0; y < ih; y++) for (let x = 0; x < iw; x++) for (let e = 0; e < 3; e++) { let s = 0; for (let j = 0; j < ss; j++) for (let i = 0; i < ss; i++) { const o = (y * ss + j) * w + x * ss + i, v = col[o * 3 + e]; s += v < 0 ? sfondo[e] : 255 * Math.pow(Math.min(1, v), 1 / 2.2); if (zb[o] > 0) copre[y * iw + x] = 1; } d[(y * iw + x) * 3 + e] = s / ss / ss; }
+  return { w: iw, h: ih, d, copre };
+}
+export function affianca(ims) { const w = ims.reduce((s, i) => s + i.w, 0), h = Math.max(...ims.map(i => i.h)), o = { w, h, d: new Uint8Array(w * h * 3).fill(255) }; let x0 = 0; for (const i of ims) { for (let y = 0; y < i.h; y++) o.d.set(i.d.subarray(y * i.w * 3, (y + 1) * i.w * 3), (y * w + x0) * 3); x0 += i.w; } return o; }
+export function impila(ims) { const w = Math.max(...ims.map(i => i.w)), h = ims.reduce((s, i) => s + i.h, 0), o = { w, h, d: new Uint8Array(w * h * 3).fill(255) }; let y0 = 0; for (const i of ims) { for (let y = 0; y < i.h; y++) o.d.set(i.d.subarray(y * i.w * 3, (y + 1) * i.w * 3), (y + y0) * w * 3); y0 += i.h; } return o; }

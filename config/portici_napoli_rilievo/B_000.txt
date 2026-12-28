@@ -1,0 +1,84 @@
+# tavole 0-119 (ordine_B)
+8 Ac 5.6,9.5,13.9,18.4,22.4,26.5 | 3.5,7.5,11.5,15.6,19.6,23.5,29.9,34,38.5 | fffffffff LLLLLLLLL bbbbbbbbb bbbbbbbbb bbbbbbbbb fffffffff | N2.5 N6.5 N11 P15.5:3 N20 N24 N30 N34 N38.5 | c,marc,corn,bug,xd6b676
+7 Ac 8.3,12.6 | 2.3,6.7,10.3,16.5,22.8 | bbfbb | A2.5:3.2 A7:3.2 A16.8:3.2 F23.3 | c,marc,corn,les
+15 Av 4.9,8.9,12.8,16.8,20.4 | 1.8,5.3,9,13 | ffff fbff fbff ffbf fffb | F2 F5.3 F9 | marc,canto,c,base,xe2dccb,y9a5038
+14 Av 5.5,9.5,13.5,17.6 | 1.8,5.6,8.7,12.5,14.8 | fbfff | F2 N6 D9 F12.5 | marc,canto,c,base,xe6e0d6,y9a4a34
+5 Ac 8,12.5,15.9 | 7,13.6,17.8 | bbb | A7:3 A13.5:3 N18 | c,corn,marc
+1 Ac 7.4,10.8,15.6 | 3,8,13,18,25.5,31,34.2,41,44.5,51.5,55 | nnnnnnnnnnn | F8 F14 F20 A30:2.6 A33.4:2.6 A36.8:2.6 A40.2:2.6 A43.6:2.6 A47:2.6 A50.4:2.6 | corn,x9a917f
+0 Ac 5.9,10,14.2 | 2.3,6.6,10.4,13.3 | ffff kkkk ffff | F2.5 P6.8 F10.5 F13 | c,corn,marc
+9@0-5.5 Ac 5,9 | 1.5,4 | ff | | h13
+9@5.5- Ac 6.2,10 | 7.7,11.2 | ff | D9 | h14.3,x9fbfa5
+16 Mm 4,7,10 | 5,8 | ff | |
+3 Ac 8.5 | 3.4,8.4,14,19,24 | nnnnn | F3 F8.5 F14 F19 | marc
+32 Ac 6.4 | 6,12,16.5,21 | bbbb | D4.7 N8 D16 |
+33 Ac 5.7 | 2,5.5,9,12,16.7,22 | bbbbbb | D2 D6 D10 N16.8 D22 | gronda
+25 Ac 5.6 | 1.8,4.8,7.5 | fff | F2.5 | c,marc
+17 Ac | | | N6.5 G10 | h9
+65 Ac 8,11.8,15.8,20,24 | 2.8,7.4,11.8,15.6,22.2,27,32 | fffffff bbbbbbb bbbbbbb bbbbbbb bbbbbbb | N2.8 N7.5 N12 N16.5 N22 N27.5 N32 | c,bug,marc,corn,x9d968b
+60 Ac 5.5,9.2,13.2,17,20.7,25.3 | 3,7,10.7,14.3,18,21.7 | ffffff LLLLLL bbbbbb bbbbbb bbbbbb LLLLLL | N3 N6.8 D10.5 D14.3 F18 D21.5 | c,corn,marc,canto,xdbd3b4
+67@0-18.5 Ac 5.7,10.5,14.8,19.5 | 5.8,11,15.3 | bbb | N6 N12 N16 | c,bug,marc,corn,canto,xd9a441
+67@18.5-36.5 Av 6.6,10.6,15.8,20.6 | 21.8,27.7,32.7 | bbb | N21.5 N27 N32.5 | c,corn,marc,xcbbf94
+67@36.5-65 Av 6,10.9,15.6,19.5 | 38.4,43.3,47,50.7,54.6,59.7,63.2 | fffffff bbbbbbb bbbbbbb bbbbbbb | P38.3 N43 N47 N51 N55 P59.5 N63.5 | c,corn,marc,xb9b3a8
+67@65- Av 6,10.9,14.8,19.3 | 67.2 | b | N67.2 | c
+66@0-4 Ag 4.5,9,14 | 1.5 | f | | marc,xe2c98a
+66@4-43 Ac 5,9.2,13.8,18.2,22.6 | 7.4,12.8,17.6,23,29,34.8,40.4 | bbbbbbb | N8 N12 P17:3.2 N23 N28.5 P34.5:3.2 N40 | t,corn,marc,xc9c3b8
+66@43- Ac 5,9.2,13.8,18.2 | 46 | b | N46 | c,marc
+72 Ac 3.6,6.6,11.3,15,19 | 5.6,9.6,13 | bbb | D5.6 D9.5 D13 | marc
+68 Ac 5.9,9.8,14.9,20 | 6,12.3,18.4,25,31.5,37.8,43.7 | nnn.nnn bbbbbbb bbbbbbb bbbbbbb | N6 N12.3 N18.4 P25:3.4 N31 N37.5 N43.5 | c,bug,marc,corn,x9c988e
+77 Am 6.2,11,16 | 2,6 | bb | F5 | xe6d9a4
+64 Ac 5.2,9.1,13.7,18.4 | 4,8.6,14.7,21,27.5,33.7,37.7,41.3,44.7 | bbbbbbbbb bbbbbbb.b bbbbbbb.b LLLLLbb.b | N4 P14.5:2.6 N20 N27 N33.5 N38 N41.5 N45 | c,corn,marc,xe0bf94
+43 Mg 5.7,9.2,12.3,15.3 | 3,9.5,13,17.5,20,24,27.5,32 | LLLfqLLf | F19.5 |
+48@0-34 Ac 7,11.6,16 | 3.4,8.6,14.7,20.5,26,30.3 | bbbbbb | F2.5 F6.5 P16:3.4 F21.5 F26 F32.3 | c,corn,bug,marc
+48@34- Av 6 | 36.3 | b | F36 | h13
+61@0-26 Am 4.4,8.7,13 | 3,6.9,11.2,16.8,22.6 | bfbbf | S4 P7 S11.5 N17 N22.5 | c,marc,corn,xd6b05a
+61@26- Ac 5,9.5,13.4 | 29.2,33.5 | bb | N28.5 N32 | c,marc,corn,xc4c4bc
+74@0-11.5 Ac 6.6,12,16.8 | 1.8,6.2,10 | bbb | N2 N7.5 | c,marc,corn,xcf8f88
+74@11.5- Ac 6.7,10.8,14.5,18 | 13.8,17.5,20.3,24,27,31.3 | bbbbbb bbffbb | N12.8 D17 N22.5 N27 N31 | c,marc,corn,xddd0b0
+40 Mm 4.2,7.9,11.2,14.7 | 2.5,6.3 | Lf | | corn
+44 Ac 8,14 | 1.5,6 | nn | | corn,marc,xe0a848
+76 Ac 6.4,11.4,16.7 | 2.2,5.6,8,13.5 | fffb LLLb bffb | N3 N8 S14 | c,marc
+42@0-7.5 Ac 5,9.5,14.5 | 4.5 | b | N3 | canto,c,xe3cfa8
+42@7.5- Av 4.6,10 | 8.9,12.5,16.8,22,25.4,30 | bbbbbb LLLLLb | N9.2 N13.5 P18.3 N22 N26 N30 | c,corn,marc,xd8d2c2
+50 Av 7,11.5,15.5 | 2.5,6.2,10.3,15,19.8 | LLLbb | F2.7 P6:3 D13 F20 | t,corn,marc,x8e4a4a
+62 Am 4.9,9.1,13.2 | 3,8.5,13.7,18.2,23.4,29.2 | bbbbfb | N3 N8.5 D13.5 N18 N23.5 N29 | c,marc,corn,xc2ad62
+75 Av 7 | 5.5,8.8,11.9,14.4,17,19.9,22.8 | LLLLLLL | F2 F5.5 F9 P15:3.6 F20.7 | corn,marc,xddb04e
+78@0-35 Ac 5.5,10.8 | 3,8,13,18,24,27.5,32 | kkkkkkk | F3 F8 F13 P18:3 F24 F28 F32 | t,corn,marc,x8f887a
+78@35- Am 6.1,11 | 38.3,43.8,48,52.7,57.5 | LLLLL bbbbb | F38.5 F43.5 F47.5 P52.5:2.8 F57.5 | c,corn,marc,xd6c48c
+63 Ac 7.5,12.1 | 1.5,7.5,13.1,16.9 | bbfb | N5 F7 F13 D16.5 | gronda,tufo
+79 Ag 5.7,10.9,15.4 | 5,9.4,14.5 | bbb | N5 N10 N15 | marc,xcbb27a
+49@0-7 Mc 3,6.9 | 2,5 | LL | | h11
+49@7-32 Av 6.5,11 | 9,11.5,15,18,22.5,27.3,30.5 | ffbbbbb fffbbbb | | c,corn,marc,xdcd0bc
+49@32- Av 6.3,10.5 | 34 | f | |
+71@0-9 Ac | | | D3 | h8
+71@9- Av 6.3,11.3 | 12,19,25,30,35,38.7,44 | LLLLLLb LLbbLLL | N12 N19 P25 N30 N36 N40 N45 | c,corn,marc,xc08a7a
+51 Mg 2.5,6.7,10.8 | 1.6,4.4 | ff LL LL | | marc
+69 Ac 6.2 | 7.8,13.5,18.5,23.5,28.3,32,36.5 | nnnnnnn | D8 D13.5 D18.8 D23.6 D28 D32 D37 | corn,marc,canto,bug,xdccfae
+56 Mc 5.1 | 3,6.5,9.5 | LLL | |
+47 Mc 6 | 2.5,6.5 | ff | |
+41 Ac 6 | 5.2,7.7,10.8 | qqq | G7 | marc
+118 Mb 5.4,8.6,11.9,15.2,18.5,21.8 | 3.7,8.4,12.5,16,20.3,27,30 | wwLLfLL | N2 N7 N12 N17 N22 N27 | marc,xe0bb66
+116@0-14.3 Av 4.2,7.5,12.1,16.6 | 2.2,5,8.7,12 | nnnn LLLL LLLL LLLL | D2.5 A5.5:2.2 A9:2.2 N12 | c,marc,corn,xdcc080
+116@14.3- Am 4.3,7.7,12.6,17,21.6 | 16.4,19.3,23.3,25.8,30 | nnnnn bfffb bfffb bfffb LLLLb | N16.4 N22 D26.5 N30 | c,marc,corn,xddb39a
+84 Am 5.7,10.3,15.1,19.8 | 3.2,7.2,11.5,15.9,19.7,24,29.3 | bbbbbbb | N3 N8.5 N14 N19 N22.5 N27 N31 | marc,corn,xe0d19a
+117 Ac 5.5,9.3,13.8,18.3 | 3,8,13,18,24.7,29 | bbfbfb | N3 N8 N13 N18 N23 N28 | marc,corn,c,xa94a40
+106@0-4.6 Am 6.4 | 1,3.5 | bb | N2 | c,h18,xdcbd86
+106@4.6- Av 7.8,13.1,17.5 | 7.7,13.5,18.3 | bbb | N8 P15:3 | t,marc,corn,bug,xc07f62
+92@0-38 Mb 5.2,9.7,13.7,17 | 2.5,7,11.5,17.5,22,27,31.5,36 | LLLLLLLf | V1.7 N5 N8.5 N12 N15 N19 S22.5 S26 N31 N36 | xe0cf8c
+92@38-63 Mc 6.3,11.4,14.5,17.5 | 40.5,45,50,55,60 | YYYYY | S42 N46 S49 N53 N57 S61 | xcfc8b8
+92@63- Mm 6.5,10,13 | 65.6 | w | S65.6 |
+108 Av 6.1,10.8,16.4 | 3.2,8.8,13.6,19.3,25.5,32,37.7 | bbbfffb bbbbbbb bbbbbbb | V3 N9 N14 P19.3:3 N25 N31.5 N37 | c,corn,marc,xe6c4b0
+115@0-14 Ac | | | | h9,x6d5a50
+115@14- Av 6.4,11 | 16.5,19,22.3,27,31.5 | ffbbb bbbbb | F16 F18.8 F22 F25.5 F29 F32.6 | marc,xd98a68,base
+87@0-38 Am 7.2,13.4,18.5 | 2.6,8.3,13.2,18.7,24.4,30.5,36 | bbbbbbb bbbbbbb .LL.... | F2.5 F7.3 F14 P19.5:2.8 F25 F31 F36.5 | t,corn,marc,bug,xe6e2cc
+87@38- Am 7.5 | 43.5 | b | F43.5 | marc,h15
+81 Av 6.9,11.6,16.6,20.5 | 3.7,7.9,12.3,17,21.6,26.1,30.8 | LLLLbbb bbbbbbb bbbbbbb bbbbbbb | N4 N8 N13 P18:2.6 N23 N27.5 N31.3 | c,corn,marc,bug,canto,xe0c68c
+93@0-33.5 Av 6.6,11.8,16 | 4.5,10.7,15.7,21.3,26,31 | bbbbbb | S1.5 N5.5 D10.8 P16.3:2.4 V21.5 V26 N31 | c,marc,corn,bug,xd8b696
+93@33.5-50 Mc 6.9,11.5,15 | 37,42.5,47 | LLL | N39 N44 N48 |
+93@50-74 Av 7.8,13.1 | 52.3,58,64.3,69.5 | bbbb | S54 P59.5:3 N65 D70 | c,marc,corn,bug,xdfd6b4
+93@74- Av 7.5,12.5 | 78 | b | N78 | c
+111 Mm 3.6,7.5,11.5,15.2 | 8.5,11.5,14.5,17.3,23,26,29.5,33,37 | fffffffff | | marc,xa98372
+110 Mc 5,8,11.2,14.4,17.7 | 5.3 | f | |
+114 Mc 4,7.5,11,14.5 | 2.7,8.7,12.7,17.7 | fwwf | | xe0c09a
+119 Mg 7.5,11.5,15.5 | 3,7,11,15,19,23,27,31,35,39,43,47,51,55,59 | wwwwwwwwwwwwwww | | marc,xb9b8b0
+82 Av 6,10.5,14.9 | 2,7,13.7,19,22.3 | LLLLL bbbbb LLLLL | A2:2.4 P11.5:2.4 N16 N22 | c,corn,marc,xd6b890
+90 Mc 4.7,8.2,11.7,15 | 3,8,11.5 | LLL | N3 N9 |

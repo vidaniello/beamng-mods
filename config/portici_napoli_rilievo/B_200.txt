@@ -1,0 +1,58 @@
+# tavole 200-279 (ordine_B)
+201 Ac 5.5,9,12.8,16.8,20.5 | 2.5,6,11,15.5,20,24,28.5,34,38.5 | bbbbfbbbf | N3 N8 N13 N18 N23 N28 N33 N38 | c,marc,xb0a68e
+202 Ac 6.2,10.8,15.3,19.5 | 4.2,9.5,13,17.5,22,27,32.5,36.5,41,46,52.5 | fbbbffbbbbf | N3 N8.5 N12 N16.5 N22 D25 N31 N36 F41 N46 N52.5 | c,marc,corn,base,xe0c8a8,yb08468
+227 Mb 4.5,8.5,11,15,18.5 | 3,7.5,13 | wwL | G4.5 N12 | kl
+218 Ac 6.2,10.8,15.3,19.5 | 4.5,9.5,13.8,20.5,26.5,30 | fffbff bfffbb | D9.5 N14 P21:3.2 N26.5 N30.5 | c,bug,marc,corn,xd6d2c4
+207 Mm 6,9.3,12.8,16.4,20 | 3,9.5,14,18.5,23,27 | fLLLLf | N3 N9 N15 N24=farmacia N28 | xb98a68
+215 Mc 3.5,6.9,10.4,13.8,17.8 | 5,9.5,13,18.4,22.4,26.4 | fLLfff | F18.4 F22.4 F26.5 | marc,xd2a58c
+223 Ac 3.8,7.2,11 | 3,6.7,10.3 | fff | N2 | marc
+225 Ac 6,9.5,13 | 3,7,11,15.5,19.5,23.5 | bbbbff | N3 N7 F15 F19 | xc9a982
+208 Ac 6,9.8 | 2.5,6,12 | fff | N3=ristorante N8 V13 | x8e3f40
+229 Av 5.5,10.7 | 2.8,7,11.1,15.2 | bfbf bfbf | N2.8 S7 N11 N15 | marc,xe4e4e0
+211 Ac 7.8 | 4.2,9,13.2,17.6,21.2,26.7,32.5,37.5 | nnnnnnnn | F4 F8.5 F13 F17.5 F21 F26.5 F32 F37.5 | corn,marc,bug,xb8604e
+233 Mc 5.5,8.7 | 4.5,8.7,13.3 | fff | N5 N9 N14 | marc
+222@0-21 Mc 5.2,8.9,12 | 2.5,6.7,12,17 | LfLL | N2 N6.5 S11 S15.5 | xc9a88a
+222@21- Ac | | | | h8,xd8cc7a
+213 Mc 6.2,9.5 | 2,5,9.5,14.8,19,23.5,28,32.8,38,41 | ffffffffff | S3 S7.5 W16.5 N22 N27 W33 N39 | marc,xc9c8c2
+200 Mg | | | W5:4.4 W15:4.4 W25=supermercato W35:4.4 W45:4.4 W55:4.4 | marc,x4a4c50
+239@0-45 Mc 3.2,6.9,10 | 13.6,18,22.5,27.3,32.5,37.3,41.8 | fffffff | G6 | marc,xb9b6a6,y7a3c30,base
+239@45-75 Mc 3.2,6.3 | 49,54.5,58.6,62.5,66.4,70.3 | ffffff | A49:4 | marc,xb9b6a6,y7a3c30,base
+239@75- Mm | | | W92:4.4 W103:4.4 W110:4.4 W117:4.4 | marc,x7a3c30
+238 Mc 5.3 | 20,24,28,32,36,40,45,50,55,60,65 | wwwwwwwwwww | | marc
+237 Mc | | | | marc
+231 Mc 6.8 | 3,8,13,18,23,28,32 | fffffff | S2.5 S7.5 S12.5 S16.5 S20 S24 S28 | marc
+228 Ac 4.8,8 | 5.5,11 | bb | S5:3.2 D11 | c
+214 Mc | | | N7=ristorante N16=bar | marc
+236 Ac | | | F1.7 F4.7 F7 F9.3 F11.5 F13 F15.2 | marc,xc9ccd2
+212 Mb | | | W5:4 W11:4 W16.5:4 W22:4 W28:4 W33:3 | marc,xd8804a
+263 Mc 4.7,8.2,11.5,14.8,18.2,21.5,24.8 | 3,7.5,13 | LLL | N3 N7 N11 N14.8 |
+243 Mb 4.7,7.7,11.2,14.5,17.8,21,24.3 | 2.7,6.8 | LL | N3 N7 | xd0b070
+244 Mb 5.2,8.8,12.2,15.6,19,22.4,25.8 | 3,8,13,16.5,21,26,32,36.5 | bbfwbbbf | N3 N8 N13 N18 N23 N28 N33 |
+262 Av 6,9.9,14,18.2,22.2 | 2,5,9,13,16.9,20.8,25,28.5,32 | bbfbbbbff bbfbbbbff bbfbbbbff | N2.5=farmacia N6 N10 N13.5=farmacia D18 N22 N27 N32 | c,bug,marc,corn,canto,xd6cba8
+242 Ac 5,9,13,17,21 | 3,8,13,18.5,21.5 | bfbbb | N3 N8 N14 N20 | c,marc
+248@0-6.5 Ac 5,9,13,16.8,20.5 | 2,4.6 | bb | N3 | c,marc,corn
+248@6.5-20 Am 4.6,8.4,12.4,16.4,20 | 8.8,13.6,18.2 | bbb | N9 N13 N17.5 | c,marc,corn,xe0d288
+248@20- Am 5,9.8,14.4,18.5 | 23.1 | b | N23.3=farmacia | c,bug,marc,corn,canto,xe0d6a4
+241 Ac 5.2,9.4,13.3,17.5,21.5 | 2.5,6.5,11,16,21.5,27,32.3,37.5,41.5,45.5 | bbbbfbfbbb bbbbbbbbbb | N1.5 N5 N9 N13 D18.3 N23 P29:2.6 N34 N38 N43 N47 | c,bug,marc,corn,canto,xdcb98a,y8e6048
+257 Mc 6,9.9,14.5,18.7 | 2.5 | L | N2.5 |
+247@0-9 Mb 5,8,11.2,14.4,17.6,21 | 2.5,6 | bL | N3 N7 | xc0a060
+247@9-17 Ac 4.8,9.4,14,18.5 | 12.3,15.8 | bb | P13:2.4 N16 | c,bug,marc,corn,xc4bca8
+247@17- Ac 5,9.4,14.3,18.7 | 20.3,23.8,27.5,32 | bbbb | N20 P24:2.6 N29 N32 | c,marc,corn,xc2ac84
+259 Ac 4.7,8.2,12.8,17.5,21 | 3,7.9,12.8 | nLn | D8 | c,corn,marc
+266@0-17 Mc 5,9.8,14.5 | 3,9.6 | .w | | marc,xd4c6c2
+266@17- Mc 3.7,7.2,11.2,14.5 | 20.5,25,29.5,34.5 | ffbf | F20.5 F25 F29.5 F34 | marc,xd2ceba
+264 Mc 3.8,7,10.8,14.3,17.8 | 5.4 | f | | marc,xccc890
+265@0-15.5 Av 4.4,8.2,12.4,17.5,21.2 | 6.8,12.2 | ff ff fb fb fb | F6.8 F13 | c,canto,marc,base,xe8e0d4,y9a5a3c
+265@15.5- Av 5.8,9.6,12.8,16.4 | 17.5,22,26.5,31,35.5,40 | .fffff bbbfbb bbbfbf bbfbbf | P17.7:3.4 F22 F26.5 F31 F35.4 F40 | c,canto,marc,corn,base,xe4dccc,y9a5a3c
+270@0-15 Mg 4.5,8.5,12 | 3,7,11 | www | N3 N8 N12 |
+270@15- Av 5.3,8.5,12.4,16.5 | 18.5,23.2,28.2,34,41,46,50.8,55 | ffffffff bfbbfbfb | F18 F23 F28 F33 F40 F47 F51 | c,canto,marc,base,xe4dccc,y9a5a3c
+269@0-43 Av 5.3,10,13.8,18,21.5 | 3.5,7,11.5,16.5,21.5,26,31,36.5,40 | fffffffff ffbfbfbff | F4 F13.5 F20 F23.5 F31 F36.5 F40 | c,canto,marc,corn,base,xe4dccc,y9a5a3c
+269@43- Mc 4.7 | 45,50,54 | www | S46 S52 | h9
+279 Av 6,10.4,15.2 | 1,4.5,8,12.6,16.5 | bbbff | N4.8 N8.5 F13 | c,corn,marc,canto,xcfcac0
+268@0-20.5 Ac 7.3,13.5 | 2.7,7.2,11.7,16,20 | nnnnn | F2.5 F7.5 F20 | c,corn,marc,x9c3a40
+268@20.5-32.5 Ac 7.3,13.5 | 24.3,30 | n. | P30:3 F24 | c,corn,marc,les,x9c3a40
+268@32.5- Ac 7.3,13.5 | 37,41.5,45.5,50,54.5,58 | nnnnnn | F37 F42 F47 F52 F57 | c,corn,marc,x9c3a40
+273 Ac 3.5,8.5,13 | 4.7,10.4,16.8 | nnn | F10.8 F16.7 | marc,xd6d2c4
+250 Ac 7.3,12.8 | 1.3,4.6,7.5,11.7,14.4 | nnnnn | F1.5 F4.6 R7.9:2 F12 F14.4 | corn,marc,canto,c,xd8cb84
+249 Ac 7.3,12.8 | 2,4.6,8.8,20.2,23.2,31,34,38.5,49,52 | nnnnnnnnnn | F2 F4.6 F8.8 F15 F20.2 F23.2 F31 F34 F38.5 F49 | corn,marc,canto,c,xd8cb84
+245 Ac 6.3,10.3,14 | 3,7.5,12 | LLb | N5 D8 |

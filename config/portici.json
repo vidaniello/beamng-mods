@@ -1,0 +1,38 @@
+{
+  "level": "portici",
+  "title": "Portici",
+  "description": "Portici (Napoli) in scala reale: strade ed edifici da OpenStreetMap, altimetria TINITALY dell'INGV.",
+  "center": { "lat": 40.81735, "lon": 14.34026 },
+  "size": 4096,
+  "squareSize": 1,
+  "facciate": "3d",
+  "fondo": [
+    { "vie": [1148138235, 1148138237, 1148138238], "surface": "sett" },
+    { "vie": [510249461], "larghezza": 4.5 },
+    { "vie": [510249465], "larghezza": 6 }
+  ],
+  "piazze": [
+    {
+      "name": "Piazza San Ciro",
+      "surface": "sett",
+      "marciapiede": 2.4,
+      "poly": [[-153.5, -365.5], [-143.5, -371], [-138, -375.5], [-133, -382], [-129, -390], [-125.5, -399], [-123.5, -401], [-116.5, -403], [-109, -396], [-101, -390], [-92.5, -386.5], [-87, -384.2], [-75, -383.6], [-66, -385], [-59.5, -390], [-53.3, -382.7], [-55.5, -379], [-73.7, -355.4], [-76.5, -352.8], [-81.4, -346.3], [-85, -345], [-91, -343.8], [-98, -342.5], [-107, -341.5], [-113, -341.2], [-122, -341.5], [-133, -345], [-143.5, -348.8], [-152.5, -354]],
+      "isole": [
+        { "x": -112, "y": -366.8, "r": 7.8, "marciapiede": 1, "fontana": { "r": 4.9, "muro": 0.6, "alto": 0.55 } },
+        { "poly": [[-140.5, -360.6], [-133.8, -363.4], [-132.9, -363], [-132.9, -360.2], [-133.6, -359.3]], "marciapiede": 0.5, "pini": [[-135, -361.6]] }
+      ]
+    }
+  ],
+  "sun": { "azimuth": 150, "declination": 17.2 },
+  "maxHeight": 512,
+  "seaFloor": -12,
+  "chunk": 256,
+  "spawns": [
+    { "key": "san_ciro", "name": "Piazza San Ciro", "street": "san ciro|via della libert|garibaldi", "lat": 40.8145, "lon": 14.3388 },
+    { "key": "reggia", "name": "Reggia di Portici", "street": "universit", "lat": 40.811, "lon": 14.3423 },
+    { "key": "granatello", "name": "Porto del Granatello", "street": "marittima|granatello|piazza san pasquale", "lat": 40.8075, "lon": 14.3375 },
+    { "key": "liberta", "name": "Via della Libertà", "street": "via della libert", "lat": 40.82, "lon": 14.343 },
+    { "key": "ercolano", "name": "Ercolano, Corso Resina", "street": "corso resina", "lat": 40.8065, "lon": 14.3475 },
+    { "key": "a3", "name": "Autostrada A3", "street": "autostrada a3", "lat": 40.824, "lon": 14.35 }
+  ]
+}

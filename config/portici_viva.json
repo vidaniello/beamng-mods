@@ -1,0 +1,54 @@
+{
+  "level": "portici_viva",
+  "title": "Portici viva",
+  "description": "Portici in scala reale con le strade affollate: auto in sosta, traffico, scooter e semafori. Strade ed edifici da OpenStreetMap, larghezze misurate da foto aeree, LiDAR e foto stradali.",
+  "dati": "portici_napoli",
+  "finestra": [
+    0,
+    -4096,
+    4096,
+    0
+  ],
+  "sezioni": true,
+  "vieEscluse": [
+    1327474343
+  ],
+  "center": {
+    "lat": 40.81735,
+    "lon": 14.34026,
+    "shift": [
+      2048,
+      -2048
+    ]
+  },
+  "size": 8192,
+  "squareSize": 1,
+  "eredita": "config/portici.json",
+  "maxHeight": 512,
+  "seaFloor": -12,
+  "chunk": 256,
+  "leggera": false,
+  "visibile": 6000,
+  "nebbia": 0.0001,
+  "sfondo": true,
+  "porti": [
+    {
+      "nome": "Granatello",
+      "x": 1800,
+      "y": -3090,
+      "r": 130,
+      "n": 46,
+      "dir": 0.6
+    }
+  ],
+  "scavi": [],
+  "spawns": [
+    {
+      "key": "sangiorgio",
+      "name": "San Giorgio a Cremano",
+      "street": "via (alessandro )?manzoni|corso umberto|cavalli di bronzo|corso roma",
+      "lat": 40.83,
+      "lon": 14.336
+    }
+  ]
+}

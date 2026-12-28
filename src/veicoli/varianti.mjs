@@ -1,0 +1,18 @@
+// Scooter della citta': quali modelli girano e quali sono in sosta (frequenze scelte guardando le strade di Portici), con i materiali.
+import { TINTE } from './scooter_marche.mjs';
+import { materiale } from './telaio.mjs';
+
+const guida = (g, c) => ({ giacca: 'vv_giacca' + g, casco: 'vv_casco' + c });
+export const IN_MARCIA = [['honda_sh', 'bianco', guida(1, 1), { vetro: true, bauletto: true }], ['piaggio_liberty', 'grigio', guida(3, 2)], ['kymco_agility', 'nero', guida(4, 1), { bauletto: true }], ['honda_sh', 'nero', guida(2, 3), { vetro: true }], ['vespa', 'rosso', guida(1, 2)], ['yamaha_tmax', 'grigio', guida(1, 1)], ['piaggio_beverly', 'blu', guida(4, 2), { vetro: true }], ['yamaha_xenter', 'bianco', guida(2, 1), { bauletto: true }], ['kymco_people', 'rosso', guida(3, 3)], ['vespa', 'crema', guida(4, 3)]].map(([k, tinta, g, x], i) => ({ k, tinta, guida: g, targa: i, ...x }));
+export const IN_SOSTA = [['honda_sh', 'bianco', 5, { vetro: true, bauletto: true }], ['honda_sh', 'grigio', 4, {}], ['honda_sh', 'nero', 4, { vetro: true }], ['piaggio_liberty', 'bianco', 4, { bauletto: true }], ['piaggio_liberty', 'blu', 3, {}], ['kymco_agility', 'nero', 4, { bauletto: true }], ['kymco_agility', 'bianco', 3, {}], ['vespa', 'crema', 2, {}], ['vespa', 'verde', 1, {}], ['piaggio_beverly', 'grigio', 3, { vetro: true }], ['yamaha_xenter', 'grigio', 2, { bauletto: true }], ['yamaha_tmax', 'nero', 3, {}], ['kymco_people', 'grigio', 2, { vetro: true }], ['yamaha_tmax', 'bianco', 1, {}]].map(([k, tinta, n, x], i) => ({ k, tinta, n, targa: i + 3, cavalletto: true, ...x }));
+
+const lin = h => [0, 2, 4].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return +(v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).toFixed(5); }), std = (c, r, met = 0, x = {}) => ({ baseColorFactor: [...c, 1], metallicFactor: met, roughnessFactor: r, ...x });
+// url: funzione che da' il percorso di una texture; nome: come si chiama il materiale (i veicoli usano un prefisso diverso dal livello)
+export function materiali(url, nome = n => n) {
+  const M = {}, met = (n, s, x) => { M[nome(n)] = materiale(nome(n), s, x); }; for (const [k, h] of Object.entries(TINTE)) met('vs_' + k, std(lin(h), .3, k === 'grigio' || k === 'blu' ? .35 : .05, { clearCoatFactor: .9, clearCoatRoughnessFactor: .06 }));
+  for (const [k, c] of [['scure', '1d2024'], ['chiare', 'e4e6e8']]) met('vs_scritte_' + k, { ...std(lin(c), .3, .4), opacityMap: url('vs_scritte_o.data.png') }, { alphaTest: true, alphaRef: 110 });
+  met('vs_targhe', { baseColorMap: url('vs_targhe_b.color.png'), metallicFactor: 0, roughnessFactor: .5 });
+  for (const [n, h, r, m] of [['gomma', '1b1b1c', .9], ['cerchio', 'a9acae', .35, .75], ['cerchio_scuro', '2a2b2e', .4, .6], ['metallo', 'a3a6a8', .3, .9], ['disco', '8d9092', .35, .9], ['plastica', '26272a', .72], ['sella', '1d1b1a', .7], ['faro', 'dfe6ea', .08, .1], ['stop', '7d0f0f', .2], ['freccia', 'd98a2b', .25], ['visiera', '0c0f12', .05, .1], ['specchio', '9fb0bb', .03, .95], ['carter', '55585b', .5, .5], ['molla', '1c1c1e', .5], ['buio', '060606', .95], ['guanti', '161617', .85], ['scarpe', '1b1a19', .8], ['jeans', '2b3a55', .9], ['giacca1', '20242c', .85], ['giacca2', '5b2320', .85], ['giacca3', '3a4a35', .85], ['giacca4', '8a8d90', .85], ['casco1', '17181a', .2], ['casco2', 'dedede', .2], ['casco3', '9c1d1d', .2]]) met('vv_' + n, std(lin(h), r, m ?? 0));
+  for (const [n, h, a] of [['vetro', 'c8d4da', .18], ['vetro_fume', '1c2024', .55]]) met('vv_' + n, { baseColorFactor: [...lin(h), 1], metallicFactor: .1, roughnessFactor: .03, opacityFactor: a }, { translucent: true, translucentBlendOp: 'PreMulAlpha', translucentRecvShadows: true, alphaTest: true, alphaRef: 2 });
+  return M;
+}

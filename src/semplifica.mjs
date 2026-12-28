@@ -1,0 +1,43 @@
+// Semplificazione di mesh: toglie le facce invisibili da fuori e riduce i triangoli (contrazione di spigoli con quadriche d'errore).
+// Una mesh e' { P: [[x,y,z]...], T: [{ m: materiale, v: [a,b,c], uv: [[u,v]x3], n: [[x,y,z]x3] }...] } con i punti gia' saldati.
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]);
+
+export function salda(tris, passo = 2e-3) { // tris: [{ m, p: [3 punti], uv, n }]
+  const id = new Map(), P = [], T = []; for (const t of tris) { const v = t.p.map(p => { const k = p.map(x => Math.round(x / passo)).join(); let i = id.get(k); if (i === undefined) { id.set(k, i = P.length); P.push(p.slice()); } return i; }); if (v[0] !== v[1] && v[1] !== v[2] && v[0] !== v[2]) T.push({ m: t.m, v, uv: t.uv, n: t.n }); } return { P, T };
+}
+
+// Tiene solo i triangoli che si vedono da almeno una direzione (dall'alto fino all'orizzonte, un po' sotto)
+export function visibili(M, { lato = 420, giri = 16, alzate = [-8, 6, 25, 55, 88], minimo = 2 } = {}) {
+  const conta = new Uint32Array(M.T.length), Z = new Float32Array(lato * lato), I = new Int32Array(lato * lato); let r = 0; const c = [0, 1, 2].map(k => { let a = 1e9, b = -1e9; for (const p of M.P) { a = Math.min(a, p[k]); b = Math.max(b, p[k]); } return (a + b) / 2; }); for (const p of M.P) r = Math.max(r, len(sub(p, c)));
+  for (const e of alzate) for (let g = 0; g < (e > 80 ? 1 : giri); g++) { const a = (g + (e % 2) * .5) / giri * 2 * Math.PI, E = e * Math.PI / 180, d = [Math.cos(a) * Math.cos(E), Math.sin(a) * Math.cos(E), Math.sin(E)], u = [-Math.sin(a), Math.cos(a), 0], w = cross(d, u), s = lato / 2 / r, V = M.P.map(p => { const q = sub(p, c); return [dot(q, u) * s + lato / 2, dot(q, w) * s + lato / 2, dot(q, d)]; }); Z.fill(-1e9); I.fill(-1);
+    M.T.forEach((t, k) => { const [A, B, C] = t.v.map(i => V[i]), D = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]); if (Math.abs(D) < 1e-9) return; const x0 = Math.max(0, Math.ceil(Math.min(A[0], B[0], C[0]))), x1 = Math.min(lato - 1, Math.floor(Math.max(A[0], B[0], C[0]))), y0 = Math.max(0, Math.ceil(Math.min(A[1], B[1], C[1]))), y1 = Math.min(lato - 1, Math.floor(Math.max(A[1], B[1], C[1])));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const b = ((x - A[0]) * (C[1] - A[1]) - (y - A[1]) * (C[0] - A[0])) / D, q = ((B[0] - A[0]) * (y - A[1]) - (B[1] - A[1]) * (x - A[0])) / D; if (b < 0 || q < 0 || b + q > 1) continue; const z = A[2] + (B[2] - A[2]) * b + (C[2] - A[2]) * q, o = y * lato + x; if (z > Z[o]) { Z[o] = z; I[o] = k; } } });
+    for (const k of I) if (k >= 0) conta[k]++; }
+  return pulisci({ P: M.P, T: M.T.filter((_, k) => conta[k] >= minimo) });
+}
+export function pulisci(M) { const id = new Map(), P = []; const T = M.T.map(t => ({ ...t, v: t.v.map(i => { let j = id.get(i); if (j === undefined) { id.set(i, j = P.length); P.push(M.P[i]); } return j; }) })); return { P, T }; }
+
+export function riduci(M0, meta, { peso = {}, cuciture = true } = {}) {
+  const P = M0.P.map(p => p.slice()), T = M0.T.map(t => ({ m: t.m, v: t.v.slice(), uv: t.uv.map(x => x.slice()), n: t.n.map(x => x.slice()), ok: true })), N = P.length, Q = new Float64Array(N * 10), di = Array.from({ length: N }, () => new Set()), morto = new Uint8Array(N), ver = new Uint32Array(N); let vivi = T.length;
+  const piano = (i, n, d, w) => { const o = i * 10, [a, b, c] = n; Q[o] += w * a * a; Q[o + 1] += w * a * b; Q[o + 2] += w * a * c; Q[o + 3] += w * a * d; Q[o + 4] += w * b * b; Q[o + 5] += w * b * c; Q[o + 6] += w * b * d; Q[o + 7] += w * c * c; Q[o + 8] += w * c * d; Q[o + 9] += w * d * d; };
+  const norm = t => { const n = cross(sub(P[t.v[1]], P[t.v[0]]), sub(P[t.v[2]], P[t.v[0]])), l = len(n); return [n, l]; }, spig = new Map();
+  T.forEach((t, k) => { const [n, l] = norm(t); if (l > 1e-12) { const u = n.map(x => x / l), d = -dot(u, P[t.v[0]]); for (const i of t.v) piano(i, u, d, l * .5 * (peso[t.m] ?? 1)); } t.v.forEach((i, e) => { di[i].add(k); const j = t.v[(e + 1) % 3], key = i < j ? i * N + j : j * N + i; const s = spig.get(key); if (s) s.push(k); else spig.set(key, [k]); }); });
+  for (const [key, s] of spig) { const i = Math.floor(key / N), j = key % N, bordo = s.length !== 2 || T[s[0]].m !== T[s[1]].m; if (!bordo) continue; const e = sub(P[j], P[i]), L = len(e); if (L < 1e-9) continue; for (const k of s.slice(0, 2)) { const [n, l] = norm(T[k]); if (l < 1e-12) continue; const w = cross(e, n), lw = len(w); if (lw < 1e-15) continue; const u = w.map(x => x / lw), d = -dot(u, P[i]); piano(i, u, d, L * L * 1.5); piano(j, u, d, L * L * 1.5); } }
+  const costo = (i, j) => { let e = 0; const [x, y, z] = P[j]; for (const o of [i * 10, j * 10]) e += Q[o] * x * x + 2 * Q[o + 1] * x * y + 2 * Q[o + 2] * x * z + 2 * Q[o + 3] * x + Q[o + 4] * y * y + 2 * Q[o + 5] * y * z + 2 * Q[o + 6] * y + Q[o + 7] * z * z + 2 * Q[o + 8] * z + Q[o + 9]; const d = sub(P[i], P[j]); return Math.max(0, e) + 1e-7 * dot(d, d); };
+  const H = [], su = h => { let i = H.push(h) - 1; while (i) { const p = i - 1 >> 1; if (H[p].c <= H[i].c) break; [H[p], H[i]] = [H[i], H[p]]; i = p; } }, giu = () => { const r = H[0], h = H.pop(); if (H.length) { H[0] = h; let i = 0; for (;;) { let a = i * 2 + 1; if (a >= H.length) break; if (a + 1 < H.length && H[a + 1].c < H[a].c) a++; if (H[i].c <= H[a].c) break; [H[a], H[i]] = [H[i], H[a]]; i = a; } } return r; };
+  const metti = (i, j) => { const a = costo(i, j), b = costo(j, i); su(a <= b ? { c: a, i, j, vi: ver[i], vj: ver[j] } : { c: b, i: j, j: i, vi: ver[j], vj: ver[i] }); if (a <= b) alt.set(i * N + j, b); }, alt = new Map(); for (const key of spig.keys()) metti(Math.floor(key / N), key % N);
+  const vicini = i => { const s = new Set(); for (const k of di[i]) for (const j of T[k].v) if (j !== i) s.add(j); return s; };
+  const prova = (i, j, largo) => { // il punto i va su j
+    const via = [], resta = []; for (const k of di[i]) (T[k].v.includes(j) ? via : resta).push(k); if (!via.length) return false; const A = vicini(i), B = vicini(j); let c = 0; for (const x of A) if (B.has(x)) c++; if (c > via.length + (largo ? 1 : 0)) return false;
+    const mappa = new Map(); for (const k of via) { const t = T[k], a = t.v.indexOf(i), b = t.v.indexOf(j); mappa.set(t.m + t.uv[a].map(x => x.toFixed(3)), { uv: t.uv[b], n: t.n[b] }); } const nuovi = [];
+    for (const k of resta) { const t = T[k], a = t.v.indexOf(i), [n0, l0] = norm(t), v = t.v.slice(); v[a] = j; const n1 = cross(sub(P[v[1]], P[v[0]]), sub(P[v[2]], P[v[0]])), l1 = len(n1); if (l1 < 1e-10) return false; if (l0 > 1e-12 && dot(n0, n1) < (largo ? .1 : .35) * l0 * l1) return false; let q = mappa.get(t.m + t.uv[a].map(x => x.toFixed(3))); if (!q) { if (cuciture && !largo) return false; let bd = 1e9; for (const h of di[j]) { const s = T[h]; if (s.m !== t.m) continue; const b = s.v.indexOf(j), d = Math.hypot(s.uv[b][0] - t.uv[a][0], s.uv[b][1] - t.uv[a][1]); if (d < bd) { bd = d; q = { uv: s.uv[b], n: s.n[b] }; } } if (!q) { if (!largo) return false; q = { uv: t.uv[a], n: t.n[a] }; } } nuovi.push([k, a, q]); }
+    for (const k of via) { T[k].ok = false; vivi--; for (const x of T[k].v) di[x].delete(k); } for (const [k, a, q] of nuovi) { const t = T[k]; t.v[a] = j; t.uv[a] = q.uv.slice(); t.n[a] = q.n.slice(); di[j].add(k); } di[i].clear(); morto[i] = 1; for (let e = 0; e < 10; e++) Q[j * 10 + e] += Q[i * 10 + e]; ver[j]++; for (const x of vicini(j)) metti(j, x); return true; };
+  for (const largo of [false, true]) { const scarti = []; while (H.length && vivi > meta) { const h = giu(); if (morto[h.i] || morto[h.j] || ver[h.i] !== h.vi || ver[h.j] !== h.vj) continue; if (!prova(h.i, h.j, largo) && !prova(h.j, h.i, largo)) scarti.push(h); } if (vivi <= meta) break; for (const h of scarti) su(h); }
+  return pulisci({ P, T: T.filter(t => t.ok).map(({ m, v, uv, n }) => ({ m, v, uv, n })) });
+}
+
+// Normali ricalcolate dalla forma, con spigoli vivi oltre `angolo` gradi
+export function normali(M, angolo = 42) {
+  const c = Math.cos(angolo * Math.PI / 180), F = M.T.map(t => { const n = cross(sub(M.P[t.v[1]], M.P[t.v[0]]), sub(M.P[t.v[2]], M.P[t.v[0]])), l = len(n) || 1; return { n, u: n.map(x => x / l) }; }), di = M.P.map(() => []); M.T.forEach((t, k) => t.v.forEach(i => di[i].push(k)));
+  M.T.forEach((t, k) => { t.n = t.v.map(i => { const s = [0, 0, 0]; for (const h of di[i]) if (dot(F[h].u, F[k].u) > c) for (let e = 0; e < 3; e++) s[e] += F[h].n[e]; const l = len(s) || 1; return s.map(x => x / l); }); }); return M;
+}

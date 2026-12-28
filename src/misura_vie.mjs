@@ -1,0 +1,34 @@
+// Dalle classi del suolo (suolo_foto.mjs) alle sezioni stradali: cordoli, fila di auto in sosta e muri, in metri dall'asse.
+//   node src/misura_vie.mjs config/portici_napoli.json [dettagli]     -> data/<livello>/suolo_foto/misure.json
+// La scala (altezza della macchina fotografica) si ricava dalla distanza vera tra i palazzi ai due lati, poi si media per sequenza di scatti.
+import fs from 'node:fs';
+import path from 'node:path';
+import { carica, edifici, log, osm } from './comune.mjs';
+import { Grid, segHit } from './lib.mjs';
+import { project } from './sfm.mjs';
+import { LARG, leggiClassi, scatto } from './suolo_foto.mjs';
+
+const C = carica(process.argv[2]), { dir, parti } = C, out = path.join(dir, 'suolo_foto'), pose = JSON.parse(fs.readFileSync(path.join(dir, 'pose.json'))), all = new Map(JSON.parse(fs.readFileSync(path.join(dir, 'mapillary.json'))).map(i => [i.id, i])), { P, ways } = JSON.parse(fs.readFileSync(path.join(parti, 'rete.json'))), sel = JSON.parse(fs.readFileSync(path.join(out, 'scelte.json'))).filter(s => fs.existsSync(path.join(out, s.id + '.bin')));
+const bg = new Grid(20); for (const b of edifici(C, osm(C).els)) for (const r of b.rings) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; bg.add(p, q, [p, q]); }); log('foto analizzate', sel.length);
+const med = a => { if (!a.length) return NaN; const s = [...a].sort((p, q) => p - q); return s[s.length >> 1]; }, STRADA = new Set([0]), DUE = new Set([17, 18]), AUTO = new Set([13, 14, 15]), MURO = new Set([2, 3, 4]);
+const raggio = (p, n, m = 22) => { const f = [p[0] + n[0] * m, p[1] + n[1] * m]; let t = 9; for (const [c, d] of bg.near(p, f)) { const h = segHit(p, f, c, d); if (h) t = Math.min(t, h.t); } return t < 1 ? t * m : NaN; };
+const asse = (k, s) => { const w = ways[k]; let c = 0; for (let i = 1; i < w.pts.length; i++) { const a = P[w.pts[i - 1]], b = P[w.pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (c + l >= s || i === w.pts.length - 1) { const t = Math.max(0, Math.min(1, (s - c) / (l || 1))); return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], u: [(b[0] - a[0]) / (l || 1), (b[1] - a[1]) / (l || 1)] }; } c += l; } };
+
+const F = []; for (const s of sel) {
+  const i = all.get(s.id), S = scatto(i, pose), K = leggiClassi(path.join(out, s.id + '.bin')), A = asse(s.k, s.s), dir_ = s.v ? 1 : -1, u = [A.u[0] * dir_, A.u[1] * dir_], n = [-A.u[1], A.u[0]]; // n: a sinistra dell'asse nel verso della via
+  const cl = (a, b) => { const p = project(S, S.c[0] + u[0] * a + n[0] * b, S.c[1] + u[1] * a + n[1] * b, .6); if (!p || p[0] < 0 || p[0] >= 1) return -1; const y = (p[1] * K.HT - K.y0) / 4 | 0, x = p[0] * LARG / 4 | 0; return y < 0 || y >= K.h || x >= K.w ? -1 : K.c[y * K.w + x]; };
+  // a, b: distanze davanti e di lato in unita' di altezza della macchina fotografica (piano a -1)
+  const R = { cord: [[], []], auto: [[], []], muro: [[], []], am: [[], []], moto: [0, 0], righe: 0, conAuto: [0, 0] };
+  for (let a = 2.4; a <= 17; a += a < 9 ? .3 : .5) { if (cl(a, 0) !== 0) { let ok = false; for (const o of [-.5, .5]) if (cl(a, o) === 0) ok = true; if (!ok) continue; } R.righe++;
+    [1, -1].forEach((g, q) => { let st = 0, visto = false, prev = 0, muro = NaN, cord = NaN, auto = NaN, moto = false; for (let b = 0; b < 9; b += .06) { const c = cl(a, b * g); if (c < 0) break; if (c === 0) { if (st === 0) { visto = true; prev = b; } continue; } if (!visto) continue; if (c === 1 && st === 0) { cord = b; st = 1; } else if (AUTO.has(c) && st === 0) { auto = b; st = 2; break; } else if (DUE.has(c)) { moto = true; if (st === 0) { st = 3; break; } } else if (MURO.has(c)) { if (st <= 1) muro = b; break; } else if (c === 8 || c === 9) { if (st === 0) { cord = b; st = 4; } break; } }
+      if (a <= 9) { if (cord === cord) R.cord[q].push(cord); if (auto === auto) { R.auto[q].push(auto); R.conAuto[q]++; } } if (muro === muro) { R.muro[q].push(muro); R.am[q].push(a); } if (moto && a <= 9) R.moto[q]++; }); if (a > 9) R.righe--; }
+  if (R.righe < 4) continue; const dav = v => { const d = (med(v) || 4) * 1.5; return [S.c[0] + u[0] * d, S.c[1] + u[1] * d]; }, dL = raggio(dav(R.am[0]), n), dR = raggio(dav(R.am[1]), [-n[0], -n[1]]), oc = (S.c[0] - A.p[0]) * n[0] + (S.c[1] - A.p[1]) * n[1], mL = med(R.muro[0]), mR = med(R.muro[1]); let h = NaN;
+  if (R.muro[0].length > 3 && R.muro[1].length > 3 && dL + dR < 26) h = (dL + dR) / (mL + mR); F.push({ ...s, seq: `${i.creator?.id}_${i.width}_${new Date(i.captured_at).getFullYear()}`, oc, dL, dR, mL, mR, h, R, anno: new Date(i.captured_at).getFullYear(), mia: !!S.mia });
+}
+const seq = new Map(); for (const f of F) if (f.h > .9 && f.h < 3.2) { if (!seq.has(f.seq)) seq.set(f.seq, []); seq.get(f.seq).push(f.h); } const hs = new Map([...seq].filter(([, v]) => v.length > 2).map(([k, v]) => [k, med(v)])), h0 = med([...hs.values()]); log('foto con misura', F.length, 'scala diretta', F.filter(f => f.h > .9 && f.h < 3.2).length, 'altezza tipica', h0?.toFixed(2), 'sequenze', hs.size, [...hs.values()].map(v => v.toFixed(2)).join(' ').slice(0, 300));
+const M = F.map(f => { const h = hs.get(f.seq) ?? h0; let o = f.oc; const c = []; if (f.R.muro[0].length > 3 && f.dL < 20) c.push(f.oc + f.dL - f.mL * h); if (f.R.muro[1].length > 3 && f.dR < 20) c.push(f.oc - f.dR + f.mR * h); // posizione laterale corretta sui muri
+  if (c.length) o = med(c.length === 2 ? [(c[0] + c[1]) / 2] : c); if (Math.abs(o - f.oc) > 4) return null; const v = (a, g) => a.length > 2 ? +(o + g * med(a) * h).toFixed(2) : null;
+  return { id: f.id, k: f.k, s: +f.s.toFixed(1), v: f.v, h: +h.toFixed(2), o: +o.toFixed(2), oc: +f.oc.toFixed(2), cord: [v(f.R.cord[0], 1), v(f.R.cord[1], -1)], auto: [v(f.R.auto[0], 1), v(f.R.auto[1], -1)], qa: f.R.conAuto.map(n => +(n / f.R.righe).toFixed(2)), qm: f.R.moto.map(n => +(n / f.R.righe).toFixed(2)), muro: [+(f.oc + f.dL).toFixed(2), +(f.oc - f.dR).toFixed(2)], anno: f.anno }; }).filter(Boolean);
+fs.writeFileSync(path.join(out, 'misure.json'), JSON.stringify(M)); const N = new Map(); for (const m of M) { const n = ways[m.k].name || '-' + ways[m.k].id; if (!N.has(n)) N.set(n, []); N.get(n).push(m); } log('misure', M.length, 'vie', N.size);
+const q3 = (a, f) => { const s = a.filter(x => x !== null && x === x).sort((p, q) => p - q); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * f))].toFixed(1).padStart(5) : '   - '; };
+for (const [n, L] of [...N].sort((a, b) => b[1].length - a[1].length).slice(0, 50)) console.log(n.slice(0, 27).padEnd(27), String(L.length).padStart(3), 'mappa', ways[L[0].k].width.toFixed(1), '| sx muro', q3(L.map(m => m.muro[0]), .5), 'cord', q3(L.map(m => m.cord[0]), .5), 'auto', q3(L.map(m => m.auto[0]), .5), 'quota', q3(L.map(m => m.qa[0]), .5), '| dx auto', q3(L.map(m => m.auto[1]), .5), 'cord', q3(L.map(m => m.cord[1]), .5), 'muro', q3(L.map(m => m.muro[1]), .5), 'quota', q3(L.map(m => m.qa[1]), .5), '| moto', q3(L.map(m => m.qm[0]), .6), q3(L.map(m => m.qm[1]), .6));

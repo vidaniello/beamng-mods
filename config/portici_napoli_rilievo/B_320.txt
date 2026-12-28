@@ -1,0 +1,35 @@
+# tavole 320-399 (ordine_B)
+329 Mg 6.3,10,13.6,17.2,20.8,24.4 | 4.5,9.8,15.5,21,26.5,32.5 | wwwwww | | marc,x7c7c76
+328 Mg 6.3,10,13.6,17.2,20.8,24.4 | 2.5,7.5,13,18,23,28 | wwwwww | N3 | marc,x7c7c76
+330@0-41 Mc 5.2,9.4,13.1,16.8,20.5,24.1,27.8 | 3,6,9,12.2,15.2,18.3,21.4,24.4,27.4,30.5,33.5,36.5 | ffffffffffff | W5:4 W12:4 W18:4 W23:4 W34:4=hotel | kl,xb0623c
+330@41- Mc 5,9,12.5,16,19.5,23 | 44 | w | | xc9c4ae
+353 Ac 3.7,7.3,11.7,16,20 | 3.5,7.3,12.3,15.7,19.5,24,28.5 | fff.fff bbbbbbb | N3 N7.5 N12=farmacia P15.7:2.2 N19 N24 N28 | c,marc,corn,canto,xd8b86c
+358 Ac 9 | 2,8.5 | ff | | marc,xdcae84
+351 Mc 3.7,6.8,9.8,13,16.3,19.5 | 7,10.7,15,18.3,22.3,28,34 | wLwqfLw | F7 F15 F22 F34 | marc,xd2c096
+349 Ac 5,9.6,14,18 | 1.2,4.3,8.2,11.2,15.2,19,22.7,26.5,32,36 | bfbfbbfbbb | S1 S4.3 D8 N11=ferramenta N15 D18.7 S23 S26.5 S31 S36 | c,marc,corn,xdcc8a0
+357 Av 6.7,11,15,19 | 3,6.5,12,16.5,20.5,23.5,27.5,31.3,35,38.3,42,46.5,50.5,54,57.5,61.5,66 | fffffffffffffffff bfbffbfbfbfbfbfbf | F3 F7 F11 F17 F21 F24 F27.5 F31.5 F35 F38.5 F42 F46 F50.5 F53.8 F57.5 F61.5 F66 | c,canto,marc,base,xe6dfd2,y9a5a3c
+359 Ac 9.8 | 1.5,8,14.5,21,27,33 | ffffff | | marc,xe0b078
+356@0-9 Mc 5,8.5,12.2,15.7,19 | 3,6.5 | LL | N4 N7 | xd0a878
+356@9- Mc 5,8.2,11.6,15,18.3 | 11.2,16 | fL | N12 N15=bar | xd8b050
+350 Ac 4,8.5 | 3.5,8.8 | fb | D3 D8.5 | marc,xcfc4a8
+320 Mc 4.5,8 | 3,9 | LL | N5 |
+326 Av 5.4,9.8 | 3.5,8.7,14,19 | fbbb fbfb | F3 D8.8 N14 D19 | c,corn,marc,xcdc8ba
+323 Av 5.2,9.8 | 1.6,5.3,9.8 | fbb bbb | N2 N6 D10 | c,corn,marc,xc0b8aa
+337@0-24.5 Ac 5.8,10 | 2,6,11.5,16.5,21.5 | bbbbb | N2 D6.3 N11 N16 N21 | c,marc,xcfccc4
+340 Ac 7.3 | 5,10,15,20,26,30.5,35.5,41,46,51.5,55.5,60,64.5 | nnnnnnnnnnnnn | D29 G42.7 F49 F55 F61 | marc,xb8a48c
+352 Ac | | | G4:3.4 G10:3.4 F14.5 F20 F25 F30.5 F38.5 | marc,xd6d2c4,h8.2
+342@0-32 Mc 2.8,6,9.3 | 3,8,13,17,21,25,29 | fffffff | | marc,xc4bfb2
+342@32-45 Mc 4.8,8.5 | 34,38,42 | www | N37.5 N42 | x4a6ea0
+343@0-20 Mc 7 | 7,11.7 | ww | W7:4 W12.5:4 | marc,xb4a690
+343@20-52 Ac 6.7 | 24,26.5,32,38,40.5 | fffff | N25 N32 N38 N46 | marc,xa48e78
+347 Ac | | | S1.5 N6.5 N14 N20.5 N27.5 | marc,xcdb98a
+377 Ac 5.3,9.5,13.3,17.2,21.2,25.6 | 0.8,3.9,9.2,12.6 | ffff LLLL bbbb bbbb bbbb LLLL | D4 D9.5 N14.5 | c,marc,corn,xe0dabc
+371 Ac 5.5,10,14.2,18.3,22.5 | 3,7.5,13,17.5,22.5,28,33,38.5,44,49,54 | fffffffffff fLLfLbfbfLb | N3=ristorante N8 N13 N18 N23 N28 N33 N39 N44 N50 | marc,xc2a48e
+373 Mb 4.5,8,11.5,15,18.5 | 4,9 | LL | N3 N8 |
+397 Ac 4.5,8.5,12.8,17.3 | 3,8,14.5,19,23,28,32 | bbbbbfb | V14.5 N19 D23 F28 F32 | c,marc,corn,xdcae9a
+399 Mm 5,8,11 | 3.5,7 | ff | | xdcdcd8
+388 Mc 3.7,7.8,11.5,15 | 3,8.5,12.5,19.5,24.5,28.5 | ffffff bbfLLb | | marc,xc8d4d4
+389 Mg 3.6,7.8,11.9,15.5 | 3,7.5,10,18,23,28 | fffbff fffbff .LfbfL | | marc,xd2d0cc
+387 Mm 3,6.3,9.5,13 | 4,8,14,18.5,22.5,26,29.5 | ffffbff ffLLbff | | marc,xd6b89c
+385 Av 5.3,10,14.3 | 3,8.2,13,18,22.3,28 | bffbff bffbff bfbbff | N3 N8 N15 N20 N26 | c,marc,xb8b0b4
+367 Ac 6 | 4,7.5,12,17.7,23.3,27,33,38 | ffffffff | F6.5 F11.5 F19.5 F27 F33 F39 F42.5 | corn,marc,h9.3,xd9b070

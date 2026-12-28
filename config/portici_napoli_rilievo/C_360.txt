@@ -1,0 +1,41 @@
+# tavole 360-456 (ordine_C): foto con sola posa grezza
+376 Ac 6.3,11,15.3,19.5,23.8 | 3,7,12.5,16,21,27,33,39,43 | nnnnnnnnn bbbfbbbfb | S6 D12.5 F16 F23 F26 N33 N39 | c,corn,marc,bug,xc8a88c,ya0564a
+374 Av 4.8,8.2,11.5,14.8,18.2 | 0.9,4.6 | bb | N3 | c,corn,marc,xc89a40
+395 Av 5,9.5,14 | 2.5,5 | bb | N3 | c,corn,marc,xd8a070
+399 Av 6.3,10.5,14.2,18 | 4,8,12.5,16,19.5 | fffff ffbff bffbb | N8 N13=banca N18 | c,corn,marc,xb8aca0
+370 Mc 4.5,8.2,12,15.8 | 3,8 | fL | N3 N8 | xd8d0a0
+396 Ac 5,9.5,14 | 2.5,7 | bf | N3 N7 | c,marc,xc89470
+369@0-18 Mc 5,8.7,12.3,15.9 | 3,8.5,14 | LfL | N3 N8 N13 | marc,xd0c8b0
+369@18- Ac | | | S22 S28 N34 | h9.5,xb89c60
+366@0-6 Mc 5,8.8,12.5,16.2 | 3 | L | N3 | marc,xd0ccc0
+366@6- Ac 5.5 | 24 | f | S8 S13 N19 S24 | h9.5,xa8785c
+386 Mc 5.5,9.3,12.8,16.4 | 2.5,8 | bL | G2.5 S7.5 | xc86048
+361 Ac 5,9.3,13.3 | 3,8.5,14,19,24,29 | ffffff | N3 N8.5=banca N14 N19 N24 N29 | marc,corn,xc8c8cc
+371 Ac 5,8.8,12.5 | 2.5,7,12,16,21,25.5 | bbbbbb | N3 N8 N13 N18 N23 N27 | c,marc,xc0a888
+392 Ac 5.5,10 | 3,8 | LL | N4 N9 | c,marc,xd0906c
+391 Ac 4.8,8.7 | 3.5 | b | N3 | c,xd8a87c
+393 Ac 5.5,9 | 3 | b | N3=abbigliamento | c,xd8b888
+373 Ac 5,8.7 | 2.5,7,11.5 | bbb | N3 N8 N12 | c,marc,xb89860
+379@0-85 Mg | | | F5 F10 W22:4 W30:4 F40 F45 D50 F57 W67:4 W73:4 N82 | marc,h8,xb8a888
+379@85- Mg 5 | 90,96,102 | www | W90:4 W96:4 W102:4 | marc,xc0b498
+367 Ac 5.7 | 2,5.5,8.7 | LLf | S2 S5 S9 | xcfa04c
+372@0-16 Ac | | | F3 F8 N12 | h7.3,xb8b4a0
+372@16- Ac 5.2 | 18.5,23 | LL | N18 N23 | xcfa04c
+381 Ac | | | S3 S7 S11.5 | marc
+430 Mc 5.5,8.7,11.8,15,18.2,21.4 | 3,7,10.5 | LLf | N3 N7 | kl,marc,xa8604c
+431 Mc 4.5,7.8,11,14.2,17.4,20.6 | 3,8,13,18,23,28,33 | LLfLfLL | N3 N8 N13 N18 N23 N28 N33 | marc,xd8d0cc
+432 Mb 4.8,8,11.2,14.4,17.6,20.8 | 3,8,13,18,23,28 | LLfLLf | N3 N8 N13 N18 N23 N28 | marc,xd0b088
+410 Ac 5.8,9.8,13.8,18.8 | 1.8,5.5 | bb | N2 N6 | c,corn,marc,xb8b094
+423 Ac 7.5,12,16.5 | 2.5,9,14,19.5,25,31,37,43,49,55 | ffffffffff | N3 N9 N14 N20 N26 N32 N38 N44 N50 N55 | marc,xc89c40
+403 Ac 5,9 | 2.7,5.3,11 | bbf | N3 N7 N10 | c,marc,xd0b898
+429 Mc 3.5,6.7,10,13.2,16.4 | 3,6 | ff | | xc8a08c
+401 Av 4,7.8,11.2,14.6 | 3,6.5,10.5,14.5,19,23,27 | LLLLLLL | F3 F6.5 D10.5 F14.5 F19 N23 | c,corn,marc,xddc67c
+414 Mm 5,8.2,11.4 | 3,7,11 | fLf | N3 N8 | marc,xb8988c
+425@0-20 Ac 5 | 3,8,13,18 | ffff | N3 N8 N13 N18 | xb8584c
+425@20- Ac 5.2 | 23,28,33,38,43,46.5,50.5,55,59 | bbbbbbbbb | N22 N27=ristorante N32=bar N37 N42 N47 N51 N56 | c,marc,xb8b0a0
+426 Ac 6 | 3,7.5,12 | bbb | N3=ristorante A9:4 N13 | c,corn,marc,xb0aca4
+445 Av 5,8.5 | 3,8,12.5,17,21.5,26,31 | bffbbbb bbffbbb | S3 S8 D12.5 S17 N21.5 N26 N31 | c,corn,marc,xcdb898
+449 Ac 4.5 | 3,7.5,14.5 | fff | D3 F9 G13:3.4 | xe0bc90
+450 Mc | | | S4 S9 S14 S19 S24 S28 | marc,xb8b4ac
+443 Ac | | | F5.2 | marc,xd0ccb8
+444 Mb 5,8.2,11.4,14.6,17.8,21,24 | 3,7 | Lf | N4 | kl,xa8604c

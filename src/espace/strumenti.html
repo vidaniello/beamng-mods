@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: #000; overflow: hidden; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1024" height="160"></canvas>
+<script>
+// Visori della Espace III, color ambra come sull'auto vera. In un solo foglio da 1024 x 160 stanno tre schermi:
+// quadro centrale (0-1024, 0-96), contagiri nella vaschetta davanti al guidatore (0-256, 96-160), temperatura del clima (307-430, 96-160).
+// Il gioco chiama setup() e updateData().
+var x = document.getElementById('c').getContext('2d'), unita = 'metric', V = '#ff7d1c', S = '#1d0e05', G = '#ffc02e', R = '#ff2d1c', VE = '#3dff5a', giriMax = 5000, giri = 0;
+var SEG = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '', R: 'eg', N: 'egc', P: 'abefg', D: 'bcdeg' };
+function cifra(c, X, Y, w, h, col) { // sette segmenti, leggermente inclinati
+  var t = h * .12, m = h / 2, a = { a: [t, 0, w - 2 * t, t], g: [t, m - t / 2, w - 2 * t, t], d: [t, h - t, w - 2 * t, t], f: [0, t, t, m - 1.5 * t], b: [w - t, t, t, m - 1.5 * t], e: [0, m + t / 2, t, m - 1.5 * t], c: [w - t, m + t / 2, t, m - 1.5 * t] };
+  x.save(); x.translate(X + h * .06, Y); x.transform(1, 0, -.08, 1, h * .04, 0); for (var k in a) { x.fillStyle = (SEG[c] || '').indexOf(k) >= 0 ? col : S; x.fillRect(a[k][0], a[k][1], a[k][2], a[k][3]); } x.restore();
+}
+function numero(s, X, Y, w, h, p, col) { for (var i = 0; i < s.length; i++) cifra(s[i], X + i * p, Y, w, h, col); }
+function testo(s, X, Y, d, col, al) { x.font = 'bold ' + d + 'px Arial, sans-serif'; x.textAlign = al || 'left'; x.fillStyle = col; x.fillText(s, X, Y); }
+function barre(X, Y, n, w, h, v, col) { for (var i = 0; i < n; i++) { x.fillStyle = i < Math.round(v * n) ? (typeof col === 'function' ? col(i / n) : col) : S; x.fillRect(X + i * (w / n), Y, w / n - 2, h); } }
+function freccia(X, Y, v, acc) { x.fillStyle = acc ? VE : S; x.beginPath(); x.moveTo(X + v * 24, Y); x.lineTo(X, Y - 16); x.lineTo(X, Y - 7); x.lineTo(X - v * 18, Y - 7); x.lineTo(X - v * 18, Y + 7); x.lineTo(X, Y + 7); x.lineTo(X, Y + 16); x.fill(); }
+// spie con il loro disegno
+var SPIE = {
+  luci: function () { x.beginPath(); x.arc(4, 0, 9, -Math.PI / 2, Math.PI / 2); x.lineTo(4, -9); x.fill(); for (var i = -1; i < 2; i++) x.fillRect(-14, i * 6 - 1, 13, 2.5); },
+  abb: function () { x.beginPath(); x.arc(4, 0, 9, -Math.PI / 2, Math.PI / 2); x.lineTo(4, -9); x.fill(); for (var i = -2; i < 2; i++) x.fillRect(-15, i * 5 + 1.5, 14, 2); },
+  nebbia: function () { x.beginPath(); x.arc(4, 0, 9, -Math.PI / 2, Math.PI / 2); x.lineTo(4, -9); x.fill(); for (var i = -1; i < 2; i++) x.fillRect(-14, i * 6 - 1, 13, 2); x.fillRect(-9, -10, 2.5, 20); },
+  freno: function () { x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, 8, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, 13, -.8, .8); x.stroke(); x.beginPath(); x.arc(0, 0, 13, 2.34, 3.94); x.stroke(); x.fillRect(-1.3, -5, 2.6, 6); x.fillRect(-1.3, 3, 2.6, 2.6); },
+  olio: function () { x.beginPath(); x.moveTo(-14, -3); x.lineTo(-6, 1); x.lineTo(-6, -4); x.lineTo(6, -4); x.lineTo(14, -8); x.lineTo(15, -6); x.lineTo(6, 6); x.lineTo(-6, 6); x.lineTo(-13, 0); x.fill(); x.fillRect(-2, -8, 4, 4); },
+  motore: function () { x.lineWidth = 2.4; x.strokeRect(-8, -5, 15, 11); x.fillRect(-5, -9, 9, 3); x.fillRect(-13, -2, 4, 6); x.fillRect(9, -4, 3, 9); },
+  riserva: function () { x.fillRect(-9, -9, 12, 19); x.clearRect(-6, -6, 6, 5); x.lineWidth = 2; x.beginPath(); x.moveTo(3, 3); x.lineTo(8, 3); x.lineTo(8, -4); x.lineTo(5, -8); x.stroke(); },
+  abs: function () { x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 11, 0, 7); x.stroke(); x.font = 'bold 9px Arial'; x.textAlign = 'center'; x.fillText('ABS', 0, 3.5); }
+};
+function spia(n, X, Y, acc, col) { x.save(); x.translate(X, Y); x.fillStyle = x.strokeStyle = acc ? col : S; SPIE[n](); x.restore(); }
+function si(v) { return v === true || v > .5; }
+function disegna(e) {
+  x.fillStyle = '#000'; x.fillRect(0, 0, 1024, 160); if (!e || !(e.ignitionLevel > 1 || e.engineRunning || e.running)) return;
+  var imp = unita === 'imperial', k = imp ? 2.23694 : 3.6, v = Math.min(399, Math.round(Math.abs(e.wheelspeed || 0) * k)), s = ('  ' + v).slice(-3);
+  // quadro centrale
+  numero(s, 424, 12, 44, 74, 57, V); testo(imp ? 'mph' : 'km/h', 600, 86, 17, V); freccia(382, 26, -1, si(e.signal_L)); freccia(656, 26, 1, si(e.signal_R));
+  spia('luci', 40, 26, si(e.lowbeam), VE); spia('abb', 92, 26, si(e.highbeam), '#4aa3ff'); spia('nebbia', 144, 26, si(e.fog), VE); spia('freno', 196, 26, e.parkingbrake > .1, R); spia('olio', 40, 68, si(e.oil), R); spia('motore', 92, 68, si(e.checkengine), G); spia('riserva', 144, 68, si(e.lowfuel), G); spia('abs', 196, 68, si(e.absActive), G);
+  numero(('000000' + Math.floor((e.odometer || 0) / (imp ? 1609.34 : 1000))).slice(-6), 244, 54, 13, 24, 18, V); testo('TOT', 244, 44, 12, V);
+  testo('CARB', 716, 22, 12, V); barre(716, 28, 9, 126, 16, e.fuel || 0, function () { return (e.fuel || 0) < .12 ? G : V; }); testo('ACQUA', 716, 66, 12, V); barre(716, 72, 9, 126, 12, ((e.watertemp || 50) - 50) / 75, function (q) { return q > .85 ? R : V; });
+  var g = e.gear; g = g === undefined || g === null ? ' ' : String(g); if (g === '-1') g = 'R'; if (g === '0') g = 'N'; cifra(g[0], 900, 18, 32, 60, V);
+  // contagiri nella vaschetta
+  giri += ((e.rpm || 0) - giri) * .5; var m = Math.ceil(giriMax * 1.04 / 1000), pa = m > 9 ? 2 : 1; for (var i = 0; i <= m; i += pa) testo(String(i), 12 + i / m * 226, 150, 17, i * 1000 >= giriMax * .94 ? R : V, 'center'); barre(10, 104, 38, 232, 26, giri / 1000 / m, function (q) { return q * m * 1000 > giriMax * .93 ? R : V; });
+  // clima
+  numero('21', 326, 106, 26, 44, 35, V); x.strokeStyle = V; x.lineWidth = 3; x.beginPath(); x.arc(408, 113, 6, 0, 7); x.stroke();
+}
+window.setup = function (c) { if (c && c.uiUnitLength) unita = c.uiUnitLength; };
+window.updateData = function (d) { if (d && d.electrics) { if (d.electrics.maxrpm > 1000) giriMax = d.electrics.maxrpm; disegna(d.electrics); } };
+window.updateMode = function () {};
+disegna(null);
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+setExtensionUnloadMode('cittaViva', 'manual')
